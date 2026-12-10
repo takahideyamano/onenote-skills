@@ -42,7 +42,7 @@ Choose a `notebookId` from `notebooks` using the displayed `name`. Never infer a
 Use `sections` with `name`, parent `groups` and `sectionId`. Resolve duplicate names through verified parent IDs, group paths and guide links. Show choices only if ambiguity remains. If the user supplied both exact names, a shorter route is available.
 
 ```json
-{"action":"find","notebook":"Learning journal","section":"AI notes"}
+{"action":"find","notebook":"Learning journal","section":"Memories"}
 ```
 
 Use the resulting `notebookId` and `sectionId` only for a unique match. If a name is a description, offer real candidates. Do not repeatedly ask for the exact spelling.
@@ -51,7 +51,9 @@ Use the resulting `notebookId` and `sectionId` only for a unique match. If a nam
 {"action":"list","notebookId":"B","sectionId":"S"}
 ```
 
-Match the `pageId` and `title` of existing pages before creating any. Reuse the user's names and resolve ambiguous targets.
+For topic recall, run `list` in the approved Memories section. Match the subject, project name and known aliases against `title`. Check only relevant candidates with `read`. Use the verified `pageId` for subsequent changes. Resolve ambiguity before writing. Never treat a failed or partial list as an empty section.
+
+For example, a question about a photography practice session can match “Photography practice”. Use that page for a new decision about the same practice. For another subject, check titles again. If the list is complete and there is no match, use `create` with the first approved fact and a descriptive topic title. An empty list during setup needs no write. Use Documents for the guide, reusable procedures and actual deliverables.
 
 ```json
 {"action":"verify","notebookId":"B","sectionId":"S","pageId":"P"}
@@ -71,7 +73,7 @@ Use the returned `title`, `text` and `revision`. If `linkAvailable` is true, use
 {"action":"create-section","notebookId":"B","notebook":"Learning journal","section":"Documents"}
 ```
 
-Use an existing open notebook's exact current name and ID. Create only one new root-level section with a plain name, up to 80 characters. No paths, group targets or file extensions. Confirm that the resulting section will have the intended audience. Plan names and handle occupied defaults as described in the setup skill. Send one request per missing section under the same approved plan. Refresh the hierarchy before each request. Keep separate IDs for the guide, handoff and any procedure. Verify each parent before writing. The desktop API can open an existing section in a race. After a successful check, confirm the returned hierarchy and inspect existing pages before continuing. Never claim exclusive creation.
+Use an existing open notebook's exact current name and ID. Create only one new root-level section with a plain name, up to 80 characters. No paths, group targets or file extensions. Confirm that the resulting section will have the intended audience. Plan names and handle occupied defaults as described in the setup skill. Send one request per missing section under the same approved plan. Refresh the hierarchy before each request. Retain the verified section IDs for Documents and Memories. Resolve each page ID inside its own section. Verify the parent before writing. The desktop API can open an existing section in a race. After a successful check, confirm the returned hierarchy and inspect existing pages before continuing. Never claim exclusive creation.
 
 ```json
 {"action":"create","notebookId":"B","sectionId":"S","title":"Photography practice","recordKey":"photo-session-01","text":"Evening flower photos were blurry.\nTry a tripod next time."}

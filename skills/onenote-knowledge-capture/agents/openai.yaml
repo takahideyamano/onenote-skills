@@ -1,4 +1,4 @@
 interface:
   display_name: "Knowledge capture"
-  short_description: "Recall preferences, save decisions, and resume work"
-  default_prompt: "Use $onenote-knowledge-capture to check my photography notes for the last decision and where I stopped. Suggest a next step without saving anything."
+  short_description: "Recall and update OneNote memories by topic or project"
+  default_prompt: "Use $onenote-knowledge-capture to find my garden photography project in OneNote. What did I decide, where did I stop, and what did I plan to try next? Don't save anything."

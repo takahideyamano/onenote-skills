@@ -1,43 +1,43 @@
 # OneNote Skills 日本語ガイド
 
-[English](README.md) · **[12スキル一括版](https://github.com/takahideyamano/onenote-skills/releases/download/v1.2.0/OneNote-Skills.zip)** · [セットアップのみ](https://github.com/takahideyamano/onenote-skills/releases/download/v1.2.0/OneNote-Setup.zip) · [v1.2.0](https://github.com/takahideyamano/onenote-skills/releases/tag/v1.2.0)
+[English](README.md) · **[12スキル一括版](https://github.com/takahideyamano/onenote-skills/releases/download/v2.0.0/OneNote-Skills.zip)** · [セットアップのみ](https://github.com/takahideyamano/onenote-skills/releases/download/v2.0.0/OneNote-Setup.zip) · [v2.0.0](https://github.com/takahideyamano/onenote-skills/releases/tag/v2.0.0)
 
-「写真展の準備、次は何をするんだっけ？」と新しいチャットで聞くと、前回の決定や次の作業をOneNoteから探せます。Codex、Claude、Microsoft 365 Copilot Coworkに対応しています。メモを1件だけ残したり読んだりする場合は、初期設定を省いて [`onenote-knowledge-capture`](skills/onenote-knowledge-capture/SKILL.md) を使えます。
+「写真展の準備、次は何をするんだっけ？」と新しいチャットで聞くと、決めたことや次の作業をOneNoteから探せます。Codex、Claude、Microsoft 365 Copilot Coworkに対応しています。メモを1件だけ残したり読んだりする場合は、初期設定を省いて [`onenote-knowledge-capture`](skills/onenote-knowledge-capture/SKILL.md) を使えます。
 
 ## はじめに
 
 1. [スキルを登録](#登録方法)し、新しいチャットで「`$onenote-setup` を使ってOneNoteをセットアップしてください」と伝えます。Claude Codeでは `/onenote-setup` で始めます。
-2. ノートブックを選んで共有範囲を確認し、用途と次回からの参照・保存方法を伝えます。セクションを選んだり、名前を考えたりする必要はありません。
+2. ノートブックを選んで共有範囲を確かめ、下の表から使い方を選びます。記録したい話題と除外したい話題を伝えます。アシスタントが必要なセクションを選び、新しく作る場合は名前も自動で付けます。
 3. 承認が必要な場合は、ノートブックの変更内容をまとめて確認します。自動参照を使う場合は、[個人用指示](skills/onenote-setup/references/continuity.md)の登録先と文面を別途確認し、登録を承認するか、自分で貼り付けるか、今回は見送るかを選びます。未設定でも、依頼すればメモを参照できます。
-
-**記録の保存先**
-
-既存の運用ガイドと引き継ぎメモは、同じセクションにあってもそのまま使います。作成権限があれば、足りないセクションやページだけを作成します。名前は自動で決まりますが、希望の名前も指定できます。新しい保存先を指定した場合、元のページは変更しません。
-
-| 標準のセクション名 → ページ名 | 記録する内容 |
-| --- | --- |
-| **ドキュメント → 00 運用ガイド** | 参照先、記録する内容、除外する内容 |
-| **メモリ → 引き継ぎメモ** | 決定事項、進捗、次の作業 |
-
-ガイドだけを作る場合は「メモリ」を作成しません。「スキル」セクションを作るのは、繰り返し使う具体的な手順の保存を依頼したときだけです。
 
 **次回からの参照・保存方法**
 
 | 使い方 | 参照するタイミング | 記録するタイミング |
 | --- | --- | --- |
-| **自動参照・自動保存** | 以前の作業や決定が役立つとき | 許可した範囲で、決定事項や進捗、次の作業が確定したとき |
-| **自動参照・保存前に確認** | 以前の作業や決定が役立つとき | 保存内容を承認したとき、またはその内容の保存を依頼したとき |
+| **自動参照・自動保存** | 関連する記録が役立つとき | 許可した範囲で、今後も使う情報が確定したとき |
+| **自動参照・保存前に確認** | 関連する記録が役立つとき | 保存内容を承認したとき、またはその内容の保存を依頼したとき |
 | **手動** | 依頼したとき | 依頼したとき |
 
-**すでに運用ガイドがある場合**は、独自の変更を残して登録済みのスキルを更新し、新しいチャットで次のように依頼します。
+**記録の保存先**
 
-> $onenote-setup で今の設定を点検してください。既存の運用ガイドと引き継ぎメモを再利用し、指定した話題の自動参照と自動保存を設定してください。
+| 標準のセクション名 | 記録する内容 |
+| --- | --- |
+| **ドキュメント** | **00 運用ガイド**に参照先、記録する内容、除外する内容をまとめます。計画書や資料、繰り返し使う手順も、依頼に応じてここに保存します。 |
+| **メモリ** | 「写真展の準備」のように話題が分かる名前でページを作り、関連する好みや決定事項、進捗、次の作業をまとめます。 |
 
-**動作確認**には、引き継ぎメモだけに次の作業が書いてある話題を選びます。別の新しいチャットで、たとえば次のように聞いてください。
+自動参照を使う2つのモードでは、許可を得て「メモリ」セクションを用意します。話題ごとのページは、保存する情報が初めて確定したときに作ります。手動モードの初期設定で作るのは「ドキュメント → 00 運用ガイド」だけです。
 
-> 写真展の準備の続きです。次の作業とその根拠を教えてください。今回は変更しないでください。
+続きを相談するときは、話題を伝えてください。アシスタントは許可された範囲で、検索やページ一覧から該当するページを探し、本文を読みます。進捗を保存するときは、選んだモードに従って同じページを更新します。
 
-該当ページを実際に読んだ記録と、回答の内容を確かめます。自動保存も試す場合は、テスト用の決定事項を一つ伝え、保存を頼まなくてもメモに1件だけ追加されるかを確認します。ほかのアプリでも使うには、それぞれでアクセス権と個人用指示の確認が必要です。
+**新しいチャットで自動参照を試す**
+
+参照を許可した話題のページにだけ書いてある、差し支えのない情報を一つ選びます。同じアプリで新しいチャットを開き、OneNoteやページ名、答えを伝えずに聞いてください。
+
+> 写真展に向けて次に何をする予定でしたか？ 理由と出典も教えてください。今回は何も変更しないでください。
+
+新しいチャットの操作履歴で、該当ページの本文を読んだことを確認します。回答が選んだ情報と一致するかも確かめてください。別のアプリで自動参照を使うときは、そのアプリでもアクセス権と個人用指示を確認します。
+
+**自動保存**も試す場合は、テストの範囲を決めて、同じ話題の新しい決定事項を一つ伝えます。保存は依頼せずに、該当ページを開いて変更が一度だけ記録されたかを確認してください。
 
 ## スキル一覧
 
@@ -60,7 +60,7 @@
 
 ## 登録方法
 
-[一括版](https://github.com/takahideyamano/onenote-skills/releases/download/v1.2.0/OneNote-Skills.zip)を展開し、使いたいスキルだけを登録します。同梱の `OneNote-Skills.html` で、用途別の依頼例と登録方法を確認できます。
+[一括版](https://github.com/takahideyamano/onenote-skills/releases/download/v2.0.0/OneNote-Skills.zip)を展開し、使いたいスキルだけを登録します。同梱の `OneNote-Skills.html` で、用途別の依頼例と登録方法を確認できます。
 
 | 環境 | 手順 |
 | --- | --- |
@@ -69,7 +69,7 @@
 | Claude | Customize → Skills で `Claude/` 内の個別ZIPを展開せずに登録します。 |
 | Microsoft 365 Copilot Cowork | カスタムスキルのアップロードが使える場合は、Plugins → Add → Upload から `Cowork/各スキル名/SKILL.md` を1件ずつ登録します。 |
 
-Windowsではエクスプローラーで `%USERPROFILE%` を開くと `~` の場所に移動できます。セットアップだけが必要な場合は、[セットアップ用ZIP](https://github.com/takahideyamano/onenote-skills/releases/download/v1.2.0/OneNote-Setup.zip)を展開して `OneNote-Start.html` を開いてください。[Claude用ZIP](https://github.com/takahideyamano/onenote-skills/releases/download/v1.2.0/Claude-upload.zip) や [Cowork用ファイル](https://github.com/takahideyamano/onenote-skills/releases/download/v1.2.0/SKILL.md) も個別に入手できます。
+Windowsではエクスプローラーで `%USERPROFILE%` を開くと `~` の場所に移動できます。セットアップだけが必要な場合は、[セットアップ用ZIP](https://github.com/takahideyamano/onenote-skills/releases/download/v2.0.0/OneNote-Setup.zip)を展開して `OneNote-Start.html` を開いてください。[Claude用ZIP](https://github.com/takahideyamano/onenote-skills/releases/download/v2.0.0/Claude-upload.zip) や [Cowork用ファイル](https://github.com/takahideyamano/onenote-skills/releases/download/v2.0.0/SKILL.md) も個別に入手できます。
 
 ## 接続とプライバシー
 
@@ -79,4 +79,4 @@ Windowsではエクスプローラーで `%USERPROFILE%` を開くと `~` の場
 
 ## 検証範囲
 
-配布ファイルの構成、スキルの形式、リンクを確認し、模擬ノートでチャット間の引き継ぎとWindows補助機能をテストしました。実際のOneNoteへの一連の読み書き、Coworkでの動作、別端末との同期、組織ごとの利用制限は利用環境での確認が必要です。
+オフラインで確認できるのは、配布ファイルの構成、スキルの形式、リンクです。Windows補助機能のテストでは、模擬ノートで話題のページを探し、本文の読み取りと更新を確認します。実際のOneNoteへの一連の読み書き、Coworkでの動作、別端末との同期、組織ごとの利用制限は利用環境での確認が必要です。

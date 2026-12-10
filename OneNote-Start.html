@@ -57,7 +57,7 @@ blockquote,dl div,li{break-inside:avoid}}
 <body>
 <main class="single">
 <nav id="top" aria-label="On this page">
-<strong>ONENOTE SKILLS &nbsp;/&nbsp; 1.2.0</strong>
+<strong>ONENOTE SKILLS &nbsp;/&nbsp; 2.0.0</strong>
 <div class="links"><a href="#install">Installation</a><a href="#setup">Setup choices</a><a href="#test">Test a new chat</a></div>
 </nav>
 <header>
@@ -69,7 +69,7 @@ blockquote,dl div,li{break-inside:avoid}}
 <h2 id="start">Start a new chat</h2>
 <p>Once you’ve <a href="#install">installed the skill</a>, type <code>$onenote-setup</code> in Codex or <code>/onenote-setup</code> in Claude Code. In Claude or Copilot Cowork, ask for setup in your own words.</p>
 <blockquote>Help me keep a photography journal in OneNote. Show me my notebook choices. I’d like future chats to read relevant notes and ask before saving.</blockquote>
-<p>Setup looks for your existing guide and handoff. You can leave the section names to the assistant.</p>
+<p>Choose your notebook and how future chats should use it. Setup automatically selects and names the sections you need.</p>
 </section>
 <section aria-labelledby="install">
 <h2 id="install">Install the setup skill</h2>
@@ -87,28 +87,30 @@ blockquote,dl div,li{break-inside:avoid}}
 <ol>
 <li><strong>Check access.</strong> Installing a skill grants no access. Setup checks for an authorized connector. On Windows, you can choose the desktop app or the optional local helper if your device permits it. Setup asks before switching to a browser. Without access, you can still get an unsaved draft.</li>
 <li><strong>Choose a notebook.</strong> Pick from the list or provide a link if the list is unavailable. Check who can see it. New sections inherit the notebook’s sharing settings.</li>
-<li><strong>Decide what to keep.</strong> Tell the assistant what you’ll use OneNote for and choose a mode below. You don’t need to pick or name sections. If approval is needed, review the notebook changes together.</li>
+<li><strong>Choose a mode.</strong> Say which topics to include or exclude. If approval is needed, review all the proposed notebook changes in one step.</li>
 </ol>
-<p>Setup reuses your guide and handoff, even if they share a section. If your connection allows it, setup creates only the missing sections and pages. It chooses names automatically unless you specify your own. If you ask for a new destination, the old pages stay untouched.</p>
-<aside><strong>Default sections and pages</strong><br>
-<strong>Documents → 00 Operating Guide</strong> records where to look and what to keep or exclude.<br>
-<strong>Memories → Handoff</strong> holds decisions, progress and next steps. Guide-only setup skips <strong>Memories</strong>.<br>
-Setup adds a <strong>Skills</strong> section only if you explicitly ask to save a specific procedure for reuse.</aside>
 <h3>How future chats use OneNote</h3>
 <dl>
-<div><dt>Auto</dt><dd>Automatically read relevant notes and save lasting decisions or progress within the scope you approve.</dd></div>
+<div><dt>Auto</dt><dd>Read relevant notes automatically and save confirmed, lasting changes within the scope you approve.</dd></div>
 <div><dt>Ask before saving</dt><dd>Read relevant notes automatically. Ask for approval before saving unless you already requested that exact change.</dd></div>
 <div><dt>Manual</dt><dd>Read or save notes only when you explicitly ask.</dd></div>
 </dl>
+<h3>Where your notes go by default</h3>
+<dl>
+<div><dt>Documents</dt><dd><strong>00 Operating Guide</strong> lists where to look and what to keep or exclude. You can also save plans, documents and reusable procedures here.</dd></div>
+<div><dt>Memories</dt><dd>Each topic gets a page with a descriptive title, such as <strong>Evening photo walks</strong>. It keeps related preferences, decisions, progress and next steps together.</dd></div>
+</dl>
+<aside>With your permission, both automatic modes set up <strong>Memories</strong>. A topic page appears only when there’s a confirmed detail to save. Manual setup creates just <strong>Documents → 00 Operating Guide</strong>.</aside>
+<p>To continue, describe the topic in your own words. The assistant searches or lists pages within the scope you approved, then reads the matching page. It saves updates to that same page according to your mode.</p>
 <aside><strong>Optional Windows helper.</strong> The setup folder includes <a href="onenote-setup/references/windows.md">Windows instructions</a> and <a href="onenote-setup/scripts/OneNoteBridge.ps1" download>OneNoteBridge.ps1</a> for local use with Codex or Claude Code. Use it only if your device permits it. Leave PowerShell execution policy unchanged.</aside>
 </section>
 <section aria-labelledby="test">
 <h2 id="test">Test a new chat</h2>
 <p>For automatic recall, your app needs <a href="onenote-setup/references/continuity.md">personal instructions</a> that tell it when to look in OneNote. Setup shows the exact text and where it goes, then asks for separate approval. You can add it yourself or skip it and ask for notes manually.</p>
-<p>Choose a harmless detail found only in an approved note. Open a fresh chat in the same app and ask about the topic without naming OneNote or giving away the answer. Here’s an example for a photography journal.</p>
+<p>Choose a harmless detail recorded only on an approved topic page. In a fresh chat in the same app, ask about the topic. Don’t mention OneNote, include a page title or link, or give away the answer.</p>
 <blockquote>What did I decide to try on my next photo walk, and why? Show me the source. Leave everything unchanged.</blockquote>
-<p>Check that the assistant read the right page and gave the correct answer. If recall works only on request, review access and personal instructions. In Manual mode, expect no lookup until you ask. Each app needs its own access.</p>
-<p>To check Auto saving separately, agree on a harmless test, then state a new decision without asking for a save. Check that it appears once in the approved location.</p>
+<p>Check the new chat’s activity to confirm that the assistant read the right page. Compare the answer with the detail you chose. If it only looks up notes on request, check access and personal instructions in that app. In Manual mode, expect a lookup only when you ask.</p>
+<p>To test <strong>Auto</strong> saving separately, agree on a harmless test and state a new decision on that topic without asking for a save. Reopen the topic page and check that the change appears exactly once.</p>
 <p><strong>Optional review.</strong> After the test, you can request a one-time review. A recurring review needs a scheduler and your separate approval of the schedule.</p>
 </section>
 <footer><a href="https://github.com/takahideyamano/onenote-skills">View on GitHub</a><a href="#top">Back to top ↑</a></footer>

@@ -25,6 +25,7 @@ $script:contentReads=0
 $script:hierarchies=@()
 $script:page='<one:Page xmlns:one="'+$ns+'" ID="P" lastModifiedTime="2026-01-10T06:05:04.000Z"><one:Title><one:OE><one:T><![CDATA[Sample title]]></one:T></one:OE></one:Title><one:Outline objectID="original"><one:Position x="20" y="110"/><one:Size width="50" height="50"/><one:OEChildren><one:OE><one:T><![CDATA[Sample body]]></one:T></one:OE></one:OEChildren></one:Outline></one:Page>'
 $script:newPage=''
+$script:topics=[ordered]@{}
 
 Add-Member -InputObject $app -MemberType ScriptMethod -Name GetHierarchy -Value {
     param($id,$scope,$output,$schema)
@@ -60,7 +61,15 @@ Add-Member -InputObject $app -MemberType ScriptMethod -Name GetHierarchy -Value 
         return
     }
     if ($scope -eq 4 -and $script:mode -eq 'layout' -and $id -cin @('DOC','MEM')) {
-        $output.Value='<one:Section '+$tag+' ID="'+$id+'"/>'
+        $pages=''
+        if ($id -ceq 'MEM') {
+            foreach ($entry in $script:topics.GetEnumerator()) {
+                $title=([xml]$entry.Value).DocumentElement.SelectSingleNode("*[local-name()='Title']")
+                $name=if ($title) { [Security.SecurityElement]::Escape([Net.WebUtility]::HtmlDecode($title.InnerText)) } else { '' }
+                $pages+='<one:Page ID="'+$entry.Key+'" name="'+$name+'"/>'
+            }
+        }
+        $output.Value='<one:Section '+$tag+' ID="'+$id+'">'+$pages+'</one:Section>'
         return
     }
     if ($scope -eq 4 -and $id -ceq 'S') {
@@ -117,11 +126,18 @@ Add-Member -InputObject $app -MemberType ScriptMethod -Name GetPageContent -Valu
     if ($pi -ne 0 -or $schema -ne 2) { throw 'Unexpected page options' }
     if ($id -ceq 'P') { $output.Value=$script:page }
     elseif ($id -ceq 'N') { $output.Value=$script:newPage }
+    elseif ($script:topics.Contains($id)) { $output.Value=$script:topics[$id] }
     else { throw 'Unexpected page' }
 }
 Add-Member -InputObject $app -MemberType ScriptMethod -Name CreateNewPage -Value {
     param($id,$output,$style)
     $script:creates++
+    if ($script:mode -eq 'layout' -and $id -ceq 'MEM' -and $style -eq 1) {
+        $newId='M'+($script:topics.Count+1)
+        $script:topics[$newId]='<one:Page xmlns:one="'+$ns+'" ID="'+$newId+'" lastModifiedTime="2026-01-10T06:05:05.000Z"></one:Page>'
+        $output.Value=$newId
+        return
+    }
     if ($style -ne 1 -or $id -cne 'S') { throw 'Unexpected page creation' }
     $script:newPage='<one:Page xmlns:one="'+$ns+'" ID="N" lastModifiedTime="2026-01-10T06:05:05.000Z"></one:Page>'
     $output.Value='N'
@@ -148,6 +164,15 @@ Add-Member -InputObject $app -MemberType ScriptMethod -Name UpdatePageContent -V
         $script:page=$script:page.Replace('</one:Page>',$root.InnerXml+'</one:Page>').Replace('06:05:04','06:05:06')
     } elseif ($root.GetAttribute('ID') -ceq 'N') {
         $script:newPage=$script:newPage.Replace('</one:Page>',$root.InnerXml+'</one:Page>')
+    } elseif ($script:topics.Contains($root.GetAttribute('ID'))) {
+        # Model the size and new revision OneNote returns after laying out each outline.
+        $id=$root.GetAttribute('ID')
+        $saved=[xml]$script:topics[$id]
+        $revision=$saved.DocumentElement.GetAttribute('lastModifiedTime')
+        if ($date -ne [Xml.XmlConvert]::ToDateTime($revision,[Xml.XmlDateTimeSerializationMode]::Utc)) { throw 'Wrong revision' }
+        $saved.DocumentElement.SetAttribute('lastModifiedTime',$date.AddSeconds(1).ToString('yyyy-MM-ddTHH:mm:ss.fffZ',$invariant))
+        $delta=$root.InnerXml.Replace('<one:OEChildren>','<one:Size width="300" height="58"/><one:OEChildren>')
+        $script:topics[$id]=$saved.OuterXml.Replace('</one:Page>',$delta+'</one:Page>')
     } else { throw 'Update outside the selected section' }
 }
 
@@ -297,6 +322,7 @@ Test-Request @{action='verify';notebookId='B';sectionId=$found[0].sectionId}
 Assert-True ($state.verified -and $script:opens -eq ($before+1)) 'Rechecking Documents repeated a write'
 Test-Request $memories -Write
 Assert-True ($state.verified -and $state.sectionId -ceq 'MEM' -and $state.notebookId -ceq 'B') 'Memories was not verified'
+$memoryIds=@{notebookId=$state.notebookId;sectionId=$state.sectionId}
 
 # Check the finished layout and a later read-only rerun using rediscovered IDs.
 foreach ($pass in 1..2) {
@@ -317,8 +343,45 @@ foreach ($pass in 1..2) {
 Test-Request $documents 'SECTION_NAME_COLLISION' -Write
 Test-Request ($rootWrite+@{section='memories'}) 'SECTION_NAME_COLLISION' -Write
 Assert-True ($script:opens -eq ($before+2) -and !$script:creates -and !$script:updates -and !$script:contentReads) 'Unexpected layout write or content read'
+
+# Save the first decision only after authorization. A separate topic must stay independent.
+$topic=$memoryIds+@{action='create';title='Release schedule';recordKey='release-1';text='Publish on Tuesdays.'}
+Test-Request $topic 'WRITE_GATE_REQUIRED'
+Assert-True (!$script:creates -and !$script:updates) 'Created a topic without authorization'
+Test-Request $topic -Write
+$firstId=$state.pageId
+Assert-True ($firstId -and $state.sectionId -ceq $memoryIds.sectionId -and !$state.unchanged) 'First topic was not created in Memories'
+Test-Request ($memoryIds+@{action='create';title='Writing preferences';recordKey='style-1';text='Use short paragraphs.'}) -Write
+$otherId=$state.pageId
+$otherPage=$script:topics[$otherId]
+Assert-True ($otherId -cne $firstId -and $otherPage) 'Second topic did not get a separate page'
+
+# Rediscover the page by its exact title and read its current revision before appending.
+Test-Request ($memoryIds+@{action='list'})
+$matchesByTitle=@($state.pages | Where-Object { $_.title -ceq $topic.title })
+Assert-True ($state.pages.Count -eq 2 -and $matchesByTitle.Count -eq 1 -and $matchesByTitle[0].pageId -ceq $firstId) 'Cannot rediscover a unique topic'
+$selected=$memoryIds+@{pageId=$matchesByTitle[0].pageId}
+Test-Request ($selected+@{action='read'})
+Assert-True ($state.title -ceq $topic.title -and $state.text.EndsWith($topic.text)) 'Wrong decision on the selected page'
+$change=$selected+@{action='append';revision=$state.revision;recordKey='release-2';text='Publish on Thursdays to allow time for review.'}
+Test-Request $change -Write
+Assert-True (!$state.unchanged -and $state.pageId -ceq $firstId -and $state.revision -cne $change.revision) 'Decision update was not verified'
+$newRevision=$state.revision
+Test-Request $change -Write
+Assert-True ($state.unchanged -and $state.revision -ceq $newRevision) 'Repeated decision changed the page'
+Test-Request $topic 'TITLE_ALREADY_EXISTS' -Write
+Test-Request ($selected+@{action='read'})
+$lines=$state.text -split "`n"
+Assert-True ($state.title -ceq $topic.title -and $state.revision -ceq $newRevision -and $lines.Count -eq 4 -and
+    $lines[0] -cmatch '^\d{4}-\d\d-\d\d \[release-1\]$' -and $lines[1] -ceq $topic.text -and
+    $lines[2] -cmatch '^\d{4}-\d\d-\d\d \[release-2\]$' -and $lines[3] -ceq $change.text) 'Expected each decision exactly once in order'
+Test-Request ($memoryIds+@{action='list'})
+Assert-True ($state.pages.Count -eq 2 -and $script:creates -eq 2 -and $script:updates -eq 3 -and
+    $script:topics[$otherId] -ceq $otherPage) 'Duplicate write or change to an unrelated topic'
 $script:mode=''
 $script:sectionXml=''
+$script:creates=0
+$script:updates=0
 
 # Page operations retain the original append-only contract.
 Test-Request ($ids+@{action='list'})
