@@ -1,18 +1,30 @@
 # OneNote Skills
 
-[Japanese guide](README.ja.md) · **[Download all 12 skills](https://github.com/takahideyamano/onenote-skills/releases/latest/download/OneNote-Skills.zip)** · [Windows helper](https://github.com/takahideyamano/onenote-skills/releases/latest/download/OneNote-Windows-Helper.zip) · [v1.0.0](https://github.com/takahideyamano/onenote-skills/releases/tag/v1.0.0)
+[日本語ガイド](README.ja.md) · **[Get all 12 skills](https://github.com/takahideyamano/onenote-skills/releases/download/v1.1.0/OneNote-Skills.zip)** · [Setup only](https://github.com/takahideyamano/onenote-skills/releases/download/v1.1.0/OneNote-Setup.zip) · [v1.1.0](https://github.com/takahideyamano/onenote-skills/releases/tag/v1.1.0)
 
-Use OneNote with Codex, Claude, or Microsoft 365 Copilot Cowork to keep track of decisions, compare sources, and plan your next steps. When you open a new chat, an assistant with access to the same notebook can pick up where you left off.
+Pick up a project in a new chat, keep a reading journal or trace a decision back to its source. Use OneNote with Codex, Claude or Microsoft 365 Copilot Cowork. For a single note or lookup, start with [knowledge capture](skills/onenote-knowledge-capture/SKILL.md). No setup is required for one-off work.
 
 ## Start here
 
-1. Install **`onenote-setup`** if you want a reusable guide for future chats. Choose a private or shared notebook, decide what the assistant may save, and check the guide before enabling any recurring review.
-2. Use **`onenote-knowledge-capture`** to save a note, correct a preference, recall an earlier decision, or resume a topic. It also works without setup.
-3. Choose any other skill for a specific task. You can install just that skill.
+1. [Install the skills](#installation). Open a new chat. In Codex, try **`$onenote-setup`**. In Claude Code, use **`/onenote-setup`**.
+2. Choose an available connection and a notebook you recognize. Setup checks the audience, shows the sections it can access and looks for an existing operating guide and handoff. Review the proposed changes before anything is saved.
+3. Choose how to use your notes. For either automatic mode, review the exact [personal instructions](skills/onenote-setup/references/continuity.md) for this client. You can approve the edit, paste the text yourself or skip it. With no active instructions, a saved guide is still available on request.
 
-> **Set up** — Use $onenote-setup to check whether you can read my Learning notebook. Show me a draft of a private guide for future chats. Don't change anything yet.
+| Mode | When to read | When to save |
+| --- | --- | --- |
+| **Auto** | When earlier work would help | After a decision, progress update or next step is confirmed, within your approved scope |
+| **Ask before saving** | When earlier work would help | After you approve the change or explicitly ask for that save |
+| **Manual** | On request | On request |
 
-> **Continue** — Use $onenote-knowledge-capture to read my photography notes. Where did I stop and what should I try next?
+**Already have notes?** Update the installed folders, keeping any local edits. In a new chat, try this.
+
+> Use $onenote-setup to review my current setup. Reuse my guide and handoff. Enable automatic recall and saving for the topics I choose.
+
+**Check another chat.** Choose a topic with a harmless next step recorded only in the note. Ask a fresh chat an ordinary question.
+
+> Where did I leave off with my photo project? Give me the next step and its source. Make no changes.
+
+Confirm the assistant actually read the right page. To test Auto separately, agree on a harmless test and state a new decision without asking for a save. Check that it appears once. Setup reports page access, personal settings, recall and saving separately. Each client needs its own access and settings.
 
 ## Skills
 
@@ -37,31 +49,25 @@ Choose a skill to see how it works and what it can save to OneNote.
 
 ## Installation
 
-Download [OneNote-Skills.zip](https://github.com/takahideyamano/onenote-skills/releases/latest/download/OneNote-Skills.zip), extract it, and open `OneNote-Skills.html`. Pick the skills you want. The ZIP includes complete folders for local use, individual Claude ZIPs, and self-contained Markdown files for single-file imports.
+Download [OneNote-Skills.zip](https://github.com/takahideyamano/onenote-skills/releases/download/v1.1.0/OneNote-Skills.zip), extract it, and open `OneNote-Skills.html`. Pick the skills you want. The ZIP includes complete folders for local use, individual Claude ZIPs, and self-contained Markdown files for single-file imports.
 
 | Client | How to install | Try it |
 | --- | --- | --- |
 | [Codex](https://learn.chatgpt.com/docs/build-skills) | Copy the chosen folder from `skills/` into `~/.agents/skills/`. | Start a new chat with `$onenote-setup`. |
 | [Claude Code](https://code.claude.com/docs/en/skills) | Copy the chosen folder from `skills/` into `~/.claude/skills/`. | Use `/onenote-setup`. |
 | [Claude](https://support.claude.com/en/articles/12512198-how-to-create-custom-skills) | In Customize → Skills, upload one ZIP from `Claude/` without extracting that inner ZIP. | Choose `Claude/onenote-setup.zip` for setup. |
-| [Microsoft 365 Copilot Cowork](https://learn.microsoft.com/en-us/microsoft-365/copilot/cowork/cowork-customize) | If custom skill uploads are available, use Plugins → Add → Upload for each `Cowork/<skill-name>/SKILL.md`. | Choose `Cowork/onenote-setup/SKILL.md` for setup. |
+| [Microsoft 365 Copilot Cowork](https://learn.microsoft.com/en-us/copilot/cowork/cowork-customize) | If custom skill uploads are available, use Plugins → Add → Upload for each `Cowork/<skill-name>/SKILL.md`. | Choose `Cowork/onenote-setup/SKILL.md` for setup. |
 
-In Windows Explorer, `%USERPROFILE%` opens your home folder. For example, Codex should find `%USERPROFILE%\.agents\skills\onenote-setup\SKILL.md`. If you are using the GitHub source archive, the standard skill folders are under `skills/`. The upload-ready bundles are [release assets](https://github.com/takahideyamano/onenote-skills/releases/latest).
+In Windows Explorer, `%USERPROFILE%` opens your home folder. For Codex, the installed path should end in `.agents\skills\onenote-setup\SKILL.md`. When installing from source, use complete folders under `skills/`. The [release](https://github.com/takahideyamano/onenote-skills/releases/tag/v1.1.0) includes the ready-to-upload files.
 
-### Setup only
+For setup alone, get the [setup kit](https://github.com/takahideyamano/onenote-skills/releases/download/v1.1.0/OneNote-Setup.zip) and open `OneNote-Start.html` after extraction. You can also get the [Claude ZIP](https://github.com/takahideyamano/onenote-skills/releases/download/v1.1.0/Claude-upload.zip) or [Cowork file](https://github.com/takahideyamano/onenote-skills/releases/download/v1.1.0/SKILL.md) directly.
 
-- [Standard setup kit](https://github.com/takahideyamano/onenote-skills/releases/latest/download/OneNote-Setup.zip) contains `onenote-setup`, an offline guide and the [Claude upload](https://github.com/takahideyamano/onenote-skills/releases/latest/download/Claude-upload.zip). The [single setup file](https://github.com/takahideyamano/onenote-skills/releases/latest/download/SKILL.md) is also available.
-- [Windows helper kit](https://github.com/takahideyamano/onenote-skills/releases/latest/download/OneNote-Windows-Helper.zip) contains an alternative edition of `onenote-setup` with [desktop instructions](windows/onenote-setup/references/windows.md) and a [PowerShell script](windows/onenote-setup/scripts/OneNoteBridge.ps1) for local Codex or Claude Code. It requires Windows PowerShell 5.1 and desktop OneNote with COM support. Use only one edition of `onenote-setup` per client. The other 11 skills can use the helper when you explicitly select it.
+## Connections and privacy
 
-## Access and limits
-
-- Installing a skill grants no OneNote permissions. Each assistant needs access to the same page to resume work there. Without access it can work from material you provide and return an unsaved draft.
-- Check [who can see the notebook](https://support.microsoft.com/ja-jp/onenote/onenote-help-and-learning/how-to-share-a-onenote-notebook). Adding a section to a shared notebook does not make it private. Only share material approved for that audience.
-- The optional Windows helper reads text and page titles, creates pages, and appends text in a selected existing section. Writes require `-AllowWrite`. It cannot overwrite paragraphs, delete pages, or change sharing. The standard and all-skills kits contain no executable scripts.
-- A digest is a one-time report. Recurring reviews require a scheduler and separate approval. Keep private notes, full chats and secrets out of public issues.
+- Skills use permissions you already have. A [OneNote connection in Codex](https://help.openai.com/en/articles/20001511-using-onenote-in-chatgpt-and-codex) depends on account and workspace availability. Setup asks before switching to a browser. Without a working connection you can get a draft to paste yourself.
+- Local folders include an optional [Windows helper](skills/onenote-setup/references/windows.md) for desktop OneNote and Windows PowerShell 5.1. It can list notebooks and sections, read text, create a section or page and append text. Writes require `-AllowWrite`. If scripts are restricted, leave the policy in place. Choose a permitted connector or desktop control when available. The Claude and Cowork uploads contain no scripts.
+- [Check who can see your notebook](https://support.microsoft.com/ja-jp/onenote/onenote-help-and-learning/how-to-share-a-onenote-notebook). A new section inherits its sharing. Keep personal memory in a private notebook. Recurring reviews require a scheduler and separate approval.
 
 ## Verification
 
-For v1.0.0, we checked the skill metadata, folder structure, links, and client packages. Offline scenarios covered setup and recall. The Windows helper passed simulated tests for reading, writing, duplicate detection, conflicting revisions and uncertain write results.
-
-The full workflows have not been tested end to end in Microsoft 365 Copilot Cowork or against a live OneNote notebook across devices. This is an independent project.
+Offline checks cover the package layout, metadata, links, simulated handoffs and Windows helper operations. Run `tests/bridge.tests.ps1` in Windows PowerShell 5.1 where scripts are permitted. The tests use a simulated notebook. Live end-to-end operation in Cowork, cross-device sync and your organization's access policies need verification in your environment.

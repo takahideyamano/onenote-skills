@@ -1,4 +1,4 @@
 interface:
   display_name: "Set up OneNote"
-  short_description: "Choose where assistants may save and recall notes"
-  default_prompt: "Use $onenote-setup. Check my OneNote connection and help me set up a private guide for future chats. Show me the destination and proposed changes first."
+  short_description: "Connect OneNote and choose how to remember across chats"
+  default_prompt: "Use $onenote-setup to connect OneNote, choose how to remember information, and test a handoff to a new chat."

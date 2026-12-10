@@ -9,7 +9,9 @@ Identify the person opening the wiki and their first question. A new contributor
 
 ## Resolve scope and evidence
 
-Use only the selected, authorized OneNote connection and the supplied or explicitly scoped project sources. If the user chooses the Windows edition of `onenote-setup`, follow its bundled instructions for reading text, creating text pages, and appending text only. The workflow also works from supplied material alone.
+Use only the configured or explicitly selected OneNote account and connection. For the optional Windows helper in `onenote-setup`, follow its instructions for text reads, text page creation, and appends only.
+
+In **Manual** or without setup, use OneNote only as requested. For automatic use, check this client's active personal instructions and read the verified guide. Both must permit the action. Honor exclusions and “do not save.” Recall only the relevant component and release. In **Auto**, record a new design decision and its rationale once. Never duplicate the wiki. In **Ask before saving**, get approval for any extra entry. Reread the approved destination and verify changes.
 
 - Check the project, release, branch, and environment before combining sources. Separate prototypes and older versions. A document's edit date and the last successful test of its instructions are distinct facts.
 - Distinguish current behavior, the reason for an accepted decision, and proposals. If a design proposes a new format but the release specification describes the old one, cite each with its version and leave migration status open. Point to the file, test, or decision record that could settle the question.
@@ -28,7 +30,7 @@ A [wiki outline](reference/wiki-outline.md) and a [worked release example](examp
 
 ## Publish within the requested scope
 
-Return previews in chat. Save only when requested. Check the notebook, section, and audience first. A new section may share the notebook's existing audience. Exclude secrets, access tokens, logs containing real user data, and any internal details or links the readers may not see. Leave permissions unchanged.
+Return previews in chat. Save the wiki only when requested. Check the notebook, section, and audience first. A new section may share the notebook's existing audience. Exclude secrets, access tokens, logs containing real user data, and any internal details or links the readers may not see. Leave permissions unchanged.
 
 Reread the destination before writing. Match entries by component, version, and source. Update only affected text without disturbing hand-drawn diagrams or other contributors' edits. With append-only access, add one clearly labeled amendment naming the target and version. Skip an amendment that is already present.
 

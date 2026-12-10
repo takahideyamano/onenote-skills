@@ -1,0 +1,323 @@
+﻿#requires -Version 5.1
+# Offline contract tests. Run with Windows PowerShell 5.1, no OneNote or Pester required.
+# powershell.exe -NoProfile -NonInteractive -STA -File .\tests\bridge.tests.ps1
+Set-StrictMode -Version 2
+$ErrorActionPreference='Stop'
+$bridge=Join-Path $PSScriptRoot '..\skills\onenote-setup\scripts\OneNoteBridge.ps1'
+# The dot-source guard skips the CLI entirely. This dummy path also fails its
+# local-file check in case the guard is accidentally removed.
+. $bridge -Request 'mock::no-request'
+
+function Assert-True([bool]$condition,[string]$message) {
+    if (!$condition) { throw $message }
+}
+
+$app=New-Object PSObject
+$script:checks=0
+$script:mode=''
+$script:linkMode=''
+$script:linkCalls=0
+$script:sectionXml=''
+$script:opens=0
+$script:creates=0
+$script:updates=0
+$script:contentReads=0
+$script:hierarchies=@()
+$script:page='<one:Page xmlns:one="'+$ns+'" ID="P" lastModifiedTime="2026-01-10T06:05:04.000Z"><one:Title><one:OE><one:T><![CDATA[Sample title]]></one:T></one:OE></one:Title><one:Outline objectID="original"><one:Position x="20" y="110"/><one:Size width="50" height="50"/><one:OEChildren><one:OE><one:T><![CDATA[Sample body]]></one:T></one:OE></one:OEChildren></one:Outline></one:Page>'
+$script:newPage=''
+
+Add-Member -InputObject $app -MemberType ScriptMethod -Name GetHierarchy -Value {
+    param($id,$scope,$output,$schema)
+    if ($schema -ne 2) { throw 'Expected xs2013' }
+    $script:hierarchies+=@("$id/$scope")
+    $tag='xmlns:one="'+$ns+'"'
+    if ($scope -eq 2 -and !$id) {
+        switch ($script:mode) {
+            'com-error' { throw 'Sensitive example text and path' }
+            'unsafe' { $output.Value='<!DOCTYPE x><one:Notebooks '+$tag+'/>'; return }
+            'schema' { $output.Value='<Notebooks xmlns="urn:other"/>'; return }
+            'empty' { $output.Value='<one:Notebooks '+$tag+'/>'; return }
+        }
+        $output.Value='<one:Notebooks '+$tag+'><one:Notebook ID="B" name="Sample book" path="hidden-path"/><one:Notebook ID="B2" name="Second book"/></one:Notebooks>'
+        return
+    }
+    if ($scope -eq 3 -and $id -ceq 'B') {
+        $flag=switch ($script:mode) {
+            'readonly' { ' isReadOnly="true"' }
+            'locked' { ' isLocked="true"' }
+            default { '' }
+        }
+        $other=if ($script:mode -eq 'mixed') { '<one:Notebook ID="B2" name="Second book"><one:Section ID="other" name="Unrelated"/></one:Notebook>' } else { '' }
+        $output.Value='<one:Notebook '+$tag+' ID="B" name="Sample book"'+$flag+'>'+
+            '<one:Section ID="S" name="Inbox" path="hidden-path/Old%20Name.one"/>'+
+            '<one:SectionGroup ID="G" name="Projects"><one:SectionGroup ID="G2" name="Spring">'+
+            '<one:Section ID="T" name="Notes"/></one:SectionGroup></one:SectionGroup>'+
+            '<one:SectionGroup ID="G3" name="Summer"><one:Section ID="U" name="Notes"/></one:SectionGroup>'+
+            '<one:SectionGroup ID="G4" name="Trash" isRecycleBin="true"><one:Section ID="V" name="Deleted"/></one:SectionGroup>'+
+            '<one:Section ID="L" name="Protected" locked="true"/>'+
+            '<one:Section ID="D" name="Discarded" isDeletedPages="true"/>'+$other+$script:sectionXml+'</one:Notebook>'
+        return
+    }
+    if ($scope -eq 4 -and $id -ceq 'S') {
+        $extra=''
+        if ($script:newPage) {
+            $extra='<one:Page ID="N" name=""/>'
+            if ($script:newPage.Contains('<one:Title')) {
+                $extra=switch ($script:mode) {
+                    'concurrent-title' { '<one:Page ID="N" name="New page"/><one:Page ID="Q" name="New page"/>' }
+                    'changed-case' { '<one:Page ID="N" name="NEW PAGE"/>' }
+                    'wrong-owner' { '<one:Page ID="N" name="Other"/><one:Page ID="Q" name="New page"/>' }
+                    'missing-title' { '<one:Page ID="N" name=""/>' }
+                    default { '<one:Page ID="N" name="New page"/>' }
+                }
+            }
+        }
+        $flag=if ($script:mode -eq 'incomplete') { ' areAllPagesAvailable="false"' } else { '' }
+        $output.Value='<one:Section '+$tag+' ID="S"'+$flag+'><one:Page ID="P" name="Sample title"/>'+$extra+'</one:Section>'
+        return
+    }
+    throw 'Unexpected hierarchy request'
+}
+
+Add-Member -InputObject $app -MemberType ScriptMethod -Name OpenHierarchy -Value {
+    param($leaf,$parent,$output,$kind)
+    $script:opens++
+    if ($leaf -cne 'Research & practice.one' -or $parent -cne 'B' -or $kind -ne 3) { throw 'Unexpected creation arguments' }
+    $output.Value='NEW'
+    $child='<one:Section ID="NEW" name="Research &amp; practice"/>'
+    $script:sectionXml=switch ($script:mode) {
+        'uncertain' { throw 'Sensitive exception carrying user data' }
+        'old-id' { $output.Value='S'; '' }
+        'empty-id' { $output.Value=''; '' }
+        'absent' { '' }
+        'nested' { '<one:SectionGroup ID="G5" name="Group">'+$child+'</one:SectionGroup>' }
+        'renamed' { '<one:Section ID="NEW" name="Different name"/>' }
+        'duplicate' { $child+'<one:Section ID="NEW2" name="Research &amp; practice"/>' }
+        default { $child }
+    }
+}
+
+Add-Member -InputObject $app -MemberType ScriptMethod -Name GetPageContent -Value {
+    param($id,$output,$pi,$schema)
+    $script:contentReads++
+    if ($pi -ne 0 -or $schema -ne 2) { throw 'Unexpected page options' }
+    if ($id -ceq 'P') { $output.Value=$script:page }
+    elseif ($id -ceq 'N') { $output.Value=$script:newPage }
+    else { throw 'Unexpected page' }
+}
+Add-Member -InputObject $app -MemberType ScriptMethod -Name CreateNewPage -Value {
+    param($id,$output,$style)
+    $script:creates++
+    if ($style -ne 1 -or $id -cne 'S') { throw 'Unexpected page creation' }
+    $script:newPage='<one:Page xmlns:one="'+$ns+'" ID="N" lastModifiedTime="2026-01-10T06:05:05.000Z"></one:Page>'
+    $output.Value='N'
+}
+Add-Member -InputObject $app -MemberType ScriptMethod -Name GetHyperlinkToObject -Value {
+    param($id,$obj,$output)
+    $script:linkCalls++
+    switch ($script:linkMode) {
+        'missing' { $output.Value=''; return }
+        'error' { throw 'Sensitive exception from hyperlink lookup' }
+        'invalid' { $output.Value='file:///hidden-path'; return }
+    }
+    $output.Value='onenote:fixture/'+$id
+}
+Add-Member -InputObject $app -MemberType ScriptMethod -Name UpdatePageContent -Value {
+    param($xml,$date,$schema,$force)
+    $script:updates++
+    if ($force -or $schema -ne 2 -or !$date -or $xml.Contains('original')) { throw 'Unsafe update' }
+    if ($script:mode -eq 'uncertain') { throw 'Sensitive data from COM' }
+    if ($script:mode -eq 'missing-update') { return }
+    $root=([xml]$xml).DocumentElement
+    if ($root.GetAttribute('ID') -ceq 'P') {
+        if ($xml.Contains('one:Title') -or !$xml.Contains('y="178"')) { throw 'Layout or title changed' }
+        $script:page=$script:page.Replace('</one:Page>',$root.InnerXml+'</one:Page>').Replace('06:05:04','06:05:06')
+    } elseif ($root.GetAttribute('ID') -ceq 'N') {
+        $script:newPage=$script:newPage.Replace('</one:Page>',$root.InnerXml+'</one:Page>')
+    } else { throw 'Update outside the selected section' }
+}
+
+function Test-Request([hashtable]$data,[string]$expected='', [switch]$write, [switch]$uncertain) {
+    $script:state=[ordered]@{ok=$false; action=''; mayHaveWritten=$false}
+    $req=$data | ConvertTo-Json -Compress | ConvertFrom-Json
+    $AllowWrite=$write
+    try {
+        $unexpected=@(Invoke-Bridge)
+        Assert-True ($unexpected.Count -eq 0) 'Extra data escaped to the output stream'
+        $state.ok=$true
+        $state.Remove('mayHaveWritten')
+    } catch {
+        if (!$expected) { throw }
+        $script:state=Get-Failure $_.Exception
+        Assert-True ($state.error -ceq $expected) "Expected $expected, received $($state.error)"
+        Assert-True ($state.mayHaveWritten -eq [bool]$uncertain) 'Incorrect uncertainty flag'
+        foreach ($key in $state.Keys) {
+            Assert-True ($key -in @('ok','action','error','hresult','mayHaveWritten')) 'Private result field in an error'
+        }
+    }
+    if ($expected -and $state.ok) { throw "Expected $expected" }
+    $script:json=$state | ConvertTo-Json -Depth 5 -Compress
+    if (!$state.ok) { Assert-True ($script:json -notmatch 'Sensitive|hidden-path|Sample |fixture') 'Error disclosed a private value' }
+    $script:checks++
+}
+
+# Diagnostics and discovery never request page content or expose unrelated data.
+Test-Request @{action='diagnose'}
+Assert-True ($state.comAvailable -and $state.hierarchyReadable -and $state.notebookCount -eq 2) 'Wrong diagnostic status'
+Assert-True ($state.Count -eq 5 -and ($script:hierarchies -join ',') -ceq '/2') 'Unexpected diagnostic fields or scope'
+Test-Request @{action='list-notebooks'}
+Assert-True ($state.notebooks.Count -eq 2 -and $state.notebooks[0].name -ceq 'Sample book' -and $state.notebooks[0].notebookId -ceq 'B') 'Wrong notebook list'
+Assert-True ($state.notebooks[0].Count -eq 2 -and !$script:json.Contains('hidden-path')) 'Excess notebook metadata'
+$script:mode='empty'
+Test-Request @{action='list-notebooks'}
+Assert-True ($script:json.Contains('"notebooks":[]')) 'Empty list must be a JSON array'
+$script:mode='unsafe'
+Test-Request @{action='diagnose'} 'EMPTY_OR_UNSAFE_XML'
+$script:mode='schema'
+Test-Request @{action='diagnose'} 'SCHEMA_MISMATCH'
+$script:mode='com-error'
+Test-Request @{action='diagnose'} 'ONENOTE_OR_REQUEST_ERROR'
+$script:mode=''
+Test-Request @{action='Sensitive'} 'INVALID_ACTION'
+Test-Request @{action=('cre'+[char]0xAD+'ate')} 'INVALID_ACTION'
+$callCount=$script:hierarchies.Count
+foreach ($actionName in @('find','list','read','create','append')) {
+    Test-Request @{action=$actionName;extra='ignored'} 'UNEXPECTED_FIELD' -Write
+}
+Test-Request @{action='list';NotebookId='B';sectionId='S'} 'UNEXPECTED_FIELD'
+Assert-True ($script:hierarchies.Count -eq $callCount) 'Invalid fields reached COM'
+Test-Request @{action='list-sections'} 'INVALID_notebookId'
+$script:hierarchies=@()
+Test-Request @{action='list-sections';notebookId='B'}
+Assert-True (($script:hierarchies -join ',') -ceq 'B/3' -and $state.sections.Count -eq 3) 'Wrong section scope'
+Assert-True ($state.sections[0].groups.Count -eq 0 -and ($state.sections[1].groups -join '/') -ceq 'Projects/Spring') 'Incorrect group path'
+Assert-True ($state.sections[2].sectionId -ceq 'U' -and $script:json -notmatch 'Second book|hidden-path|Protected|Deleted') 'Excess section metadata'
+$script:mode='mixed'
+Test-Request @{action='list-sections';notebookId='B'} 'WRONG_NOTEBOOK'
+$script:mode=''
+Test-Request @{action='find';notebook='Sample book';section='Inbox'}
+Assert-True ($state.notebookId -ceq 'B' -and $state.sectionId -ceq 'S') 'Wrong target IDs'
+Test-Request @{action='find';notebook='Sample book';section='Notes'} 'EXPECTED_ONE_SECTION_FOUND_2'
+Test-Request @{action='find';notebook='Sample book';section='Missing'} 'EXPECTED_ONE_SECTION_FOUND_0'
+$ids=@{notebookId='B';sectionId='S'}
+Test-Request ($ids+@{action='verify'})
+Assert-True ($state.verified -and $script:hierarchies -notcontains 'S/4') 'Section verification requested pages'
+Test-Request ($ids+@{action='verify';pageId='P'})
+Assert-True ($state.verified -and $state.pageId -ceq 'P' -and $state.Count -eq 6 -and !$script:contentReads) 'Page verification exposed content'
+Test-Request ($ids+@{action='verify';pageId='missing'}) 'EXPECTED_ONE_PAGE_FOUND_0'
+Test-Request @{action='verify';notebookId='B';sectionId='L'} 'INACCESSIBLE_OR_CONFLICT'
+Test-Request @{action='verify';notebookId='B';sectionId='V'} 'INACCESSIBLE_OR_CONFLICT'
+Test-Request @{action='verify';notebookId='B';sectionId='D'} 'INACCESSIBLE_OR_CONFLICT'
+
+# Validate the write gate, exact parent, leaf and collisions before calling COM.
+$new=@{action='create-section';notebookId='B';notebook='Sample book';section='Research & practice'}
+Test-Request $new 'WRITE_GATE_REQUIRED'
+Test-Request ($new+@{allowWrite=$true}) 'WRITE_GATE_REQUIRED'
+Test-Request ($new+@{group='Projects'}) 'UNEXPECTED_FIELD' -Write
+Test-Request ($new+@{path='folder'}) 'UNEXPECTED_FIELD' -Write
+$bad=$new.Clone()
+$bad.notebookId='missing'
+Test-Request $bad 'EXPECTED_ONE_NOTEBOOK_FOUND_0' -Write
+$bad=$new.Clone()
+$bad.notebook='sample book'
+Test-Request $bad 'NOTEBOOK_NAME_MISMATCH' -Write
+$bad=$new.Clone()
+$bad.section='x'*81
+Test-Request $bad 'INVALID_section' -Write
+$bad.section=' item'
+Test-Request $bad 'INVALID_section' -Write
+foreach ($leaf in @('../item','..\item','C:\item','//host','file.one','A%2FB','LPT1','notes.','Bad?','A#B','x|y','x"y','x<y','x*y','x:y',('a'+[char]0xFF0F+'b'))) {
+    $bad.section=$leaf
+    Test-Request $bad 'INVALID_SECTION_NAME' -Write
+}
+foreach ($leaf in @('inbox','Projects','NOTES','Deleted','Protected','Old Name',([string][char]0xFF29+'nbox'))) {
+    $bad.section=$leaf
+    Test-Request $bad 'SECTION_NAME_COLLISION' -Write
+}
+$script:mode='readonly'
+Test-Request $new 'READ_ONLY' -Write
+$script:mode='locked'
+Test-Request $new 'INACCESSIBLE_OR_CONFLICT' -Write
+Assert-True (!$script:opens -and !$script:creates -and !$script:updates -and !$script:contentReads) 'Preflight performed a write or read content'
+foreach ($case in @('old-id','empty-id','absent','nested','renamed','duplicate','uncertain')) {
+    $script:sectionXml=''
+    $script:mode=$case
+    $expected=switch ($case) {
+        'uncertain' { 'ONENOTE_OR_REQUEST_ERROR' }
+        'absent' { 'EXPECTED_ONE_SECTION_FOUND_0' }
+        default { 'SECTION_VERIFY_FAILED' }
+    }
+    $before=$script:opens
+    Test-Request $new $expected -Write -Uncertain
+    Assert-True ($script:opens -eq ($before+1)) 'Retried an uncertain section write'
+}
+$script:mode=''
+$script:sectionXml=''
+Test-Request $new -Write
+Assert-True ($state.verified -and $state.sectionId -ceq 'NEW' -and $state.notebookId -ceq 'B') 'Section was not verified'
+Test-Request $new 'SECTION_NAME_COLLISION' -Write
+Assert-True ($script:opens -eq 8 -and !$script:contentReads) 'Duplicate section write or page read'
+
+# Page operations retain the original append-only contract.
+Test-Request ($ids+@{action='list'})
+Assert-True ($state.pages.Count -eq 1 -and $state.pages[0].title -ceq 'Sample title') 'Page list failed'
+Test-Request ($ids+@{action='read';pageId='wrong'}) 'EXPECTED_ONE_PAGE_FOUND_0'
+Test-Request ($ids+@{action='read';pageId='P'})
+Assert-True ($state.text -ceq 'Sample body' -and $state.linkAvailable -and $state.link -ceq 'onenote:fixture/P') 'Page read failed'
+foreach ($testLink in @('missing','invalid','error')) {
+    $script:linkMode=$testLink
+    Test-Request ($ids+@{action='read';pageId='P'})
+    Assert-True (!$state.linkAvailable -and $null -eq $state.link -and $state.pageId -ceq 'P' -and
+        $state.text -ceq 'Sample body' -and $script:json -notmatch 'Sensitive|hidden-path') 'Read required a hyperlink or leaked an error'
+}
+$payload=$ids+@{action='append';pageId='P';text="Example <T> & ]]> xyz";recordKey='ABC-001';revision=$state.revision}
+$payload.text+=[Environment]::NewLine+[char]0x03B1
+Test-Request $payload 'WRITE_GATE_REQUIRED'
+Test-Request $payload -Write
+Assert-True (!$state.unchanged -and $script:updates -eq 1 -and $script:page.Contains('original')) 'Append failed'
+Assert-True (!$state.linkAvailable -and $null -eq $state.link -and $state.pageId -ceq 'P' -and $state.revision) 'Append required a link'
+$script:linkMode='missing'
+Test-Request $payload -Write
+Assert-True ($state.unchanged -and $script:updates -eq 1) 'Repeated append created a duplicate'
+Assert-True (!$state.linkAvailable -and $null -eq $state.link) 'Repeated append required a link'
+$payload.text='Second record'
+Test-Request $payload 'RECORD_KEY_CONFLICT' -Write
+$payload.recordKey='ABC-002'
+Test-Request $payload 'STALE_REVISION' -Write
+$payload.revision='2026-01-10T06:05:06.000Z'
+Test-Request $payload 'UNKNOWN_PAGE_LAYOUT' -Write
+$create=$ids+@{action='create';title='New page';text='First record';recordKey='new-1'}
+Test-Request $create 'WRITE_GATE_REQUIRED'
+$script:mode='incomplete'
+Test-Request $create 'INCOMPLETE_SECTION' -Write
+$script:mode=''
+$script:linkMode='error'
+Test-Request $create -Write
+Assert-True ($state.pageId -ceq 'N' -and $script:updates -eq 2) 'Page creation failed'
+Assert-True (!$state.linkAvailable -and $null -eq $state.link -and $state.revision) 'Page creation required a link'
+Test-Request $create 'TITLE_ALREADY_EXISTS' -Write
+Assert-True ($script:creates -eq 1) 'Duplicate creation'
+$script:page=$script:page.Replace('y="178" />', 'y="178" /><one:Size width="300" height="58"/>')
+$script:mode='uncertain'
+Test-Request $payload 'ONENOTE_OR_REQUEST_ERROR' -Write -Uncertain
+$script:mode='missing-update'
+Test-Request $payload 'VERIFY_FAILED' -Write -Uncertain
+Assert-True ($script:updates -eq 4) 'Retried an uncertain page write'
+# Simulate independent page creations in fresh fixtures. An uncertain result
+# must never trigger a second write or an attempt to look up a link.
+$linkCallsBefore=$script:linkCalls
+foreach ($case in @('concurrent-title','wrong-owner','changed-case','missing-title')) {
+    $script:newPage=''
+    $script:mode=$case
+    $beforeCreates=$script:creates
+    $beforeUpdates=$script:updates
+    Test-Request $create 'VERIFY_FAILED' -Write -Uncertain
+    Assert-True ($script:creates -eq ($beforeCreates+1) -and $script:updates -eq ($beforeUpdates+1) -and
+        $script:linkCalls -eq $linkCallsBefore) 'Retried a write or relied on a link after failed verification'
+}
+$script:newPage=''
+$script:mode=''
+$script:linkMode=''
+Test-Request $create -Write
+Assert-True ($state.linkAvailable -and $state.link -ceq 'onenote:fixture/N') 'Missing link on a successful create'
+Write-Output "PASS $script:checks offline OneNote bridge cases"

@@ -1,22 +1,30 @@
 # OneNote Skills 日本語ガイド
 
-[English](README.md) · **[12スキル一括版](https://github.com/takahideyamano/onenote-skills/releases/latest/download/OneNote-Skills.zip)** · [Windows補助版](https://github.com/takahideyamano/onenote-skills/releases/latest/download/OneNote-Windows-Helper.zip) · [v1.0.0](https://github.com/takahideyamano/onenote-skills/releases/tag/v1.0.0)
+[English](README.md) · **[12スキル一括版](https://github.com/takahideyamano/onenote-skills/releases/download/v1.1.0/OneNote-Skills.zip)** · [セットアップのみ](https://github.com/takahideyamano/onenote-skills/releases/download/v1.1.0/OneNote-Setup.zip) · [v1.1.0](https://github.com/takahideyamano/onenote-skills/releases/tag/v1.1.0)
 
-OneNoteのメモをもとに、旅行先を比較したり、読書の続きを確認したり、プロジェクトの次の作業を整理したりできます。Codex、Claude、Microsoft 365 Copilot Coworkで使える12種類のスキルから、必要なものを選んでください。
+「写真展の準備、次は何をするんだっけ？」と新しいチャットで聞くと、前回の決定や次の作業をOneNoteから探せます。Codex、Claude、Microsoft 365 Copilot Coworkに対応しています。メモを1件だけ残したり読んだりする場合は、初期設定を省いて [`onenote-knowledge-capture`](skills/onenote-knowledge-capture/SKILL.md) を使えます。
 
-## 最初に使うスキル
+## はじめに
 
-**初期設定と設定変更には `onenote-setup` を使います。**
+1. [スキルを登録](#登録方法)し、新しいチャットで「`$onenote-setup` を使ってOneNoteをセットアップしてください」と伝えます。Claude Codeでは `/onenote-setup` で始めます。
+2. 接続方法を選び、表示された候補からノートブックとセクションを選びます。保存前に、誰が読めるかと、作成・更新するページを確認します。
+3. 下の3通りから使い方を選びます。自動参照を使う場合は、[個人用指示](skills/onenote-setup/references/continuity.md)の登録先と文面を確認し、「追加してもらう」「自分で貼り付ける」「今回は見送る」から選びます。個人用指示が未設定の場合も、読み取りを依頼すればガイドを参照できます。
 
-> $onenote-setup を使って、OneNoteをセットアップしてください。個人用ノート「学びの記録」で別のAIに引き継ぎたいです。まず保存先と設定案を見せてください。
+| 使い方 | 参照するタイミング | 記録するタイミング |
+| --- | --- | --- |
+| **自動参照・自動保存** | 以前の作業や決定が役立つとき | 許可した範囲で、決定事項や進捗、次の作業が確定したとき |
+| **自動参照・保存前に確認** | 以前の作業や決定が役立つとき | 保存内容を承認したとき、またはその内容の保存を依頼したとき |
+| **手動** | 依頼したとき | 依頼したとき |
 
-「ガイドだけを作る」「選んだ情報を別のチャットにも引き継ぐ」から選べます。個人用指示の変更や定期実行は別に確認します。
+**すでに運用ガイドがある場合**は、独自の変更を残して登録済みのスキルを更新し、新しいチャットで次のように依頼します。
 
-**日常の記録と再開には `onenote-knowledge-capture` を使います。**
+> $onenote-setup で今の設定を点検してください。既存の運用ガイドと引き継ぎメモを再利用し、指定した話題の自動参照と自動保存を設定してください。
 
-> $onenote-knowledge-capture を使って、「読書メモ」に『星空入門』を第3章まで読んだと残してください。次は第4章の星図からです。
+**動作確認**には、引き継ぎメモだけに次の作業が書いてある話題を選びます。別の新しいチャットで、たとえば次のように聞いてください。
 
-次回は「OneNoteの『読書メモ』で、『星空入門』をどこまで読んだか教えて」と頼めます。単発のメモや個別スキルの利用にセットアップは必須ではありません。
+> 写真展の準備の続きです。次の作業とその根拠を教えてください。今回は変更しないでください。
+
+該当ページを実際に読んだ記録と、回答の内容を確かめます。自動保存も試す場合は、テスト用の決定事項を一つ伝え、保存を頼まなくてもメモに1件だけ追加されるかを確認します。ほかのアプリでも使うには、それぞれでアクセス権と個人用指示の確認が必要です。
 
 ## スキル一覧
 
@@ -39,7 +47,7 @@ OneNoteのメモをもとに、旅行先を比較したり、読書の続きを�
 
 ## 登録方法
 
-[一括版](https://github.com/takahideyamano/onenote-skills/releases/latest/download/OneNote-Skills.zip)を展開し、使いたいスキルだけを登録します。同梱の `OneNote-Skills.html` で、用途別の依頼例と登録方法を確認できます。
+[一括版](https://github.com/takahideyamano/onenote-skills/releases/download/v1.1.0/OneNote-Skills.zip)を展開し、使いたいスキルだけを登録します。同梱の `OneNote-Skills.html` で、用途別の依頼例と登録方法を確認できます。
 
 | 環境 | 手順 |
 | --- | --- |
@@ -48,12 +56,14 @@ OneNoteのメモをもとに、旅行先を比較したり、読書の続きを�
 | Claude | Customize → Skills で `Claude/` 内の個別ZIPを展開せずに登録します。 |
 | Microsoft 365 Copilot Cowork | カスタムスキルのアップロードが使える場合は、Plugins → Add → Upload から `Cowork/各スキル名/SKILL.md` を1件ずつ登録します。 |
 
-Windowsではエクスプローラーで `%USERPROFILE%` を開くと `~` の場所に移動できます。セットアップだけが必要な場合は、[標準版](https://github.com/takahideyamano/onenote-skills/releases/latest/download/OneNote-Setup.zip)、[Claude用ZIP](https://github.com/takahideyamano/onenote-skills/releases/latest/download/Claude-upload.zip)、[単独のSKILL.md](https://github.com/takahideyamano/onenote-skills/releases/latest/download/SKILL.md)を選べます。
+Windowsではエクスプローラーで `%USERPROFILE%` を開くと `~` の場所に移動できます。セットアップだけが必要な場合は、[セットアップ用ZIP](https://github.com/takahideyamano/onenote-skills/releases/download/v1.1.0/OneNote-Setup.zip)を展開して `OneNote-Start.html` を開いてください。[Claude用ZIP](https://github.com/takahideyamano/onenote-skills/releases/download/v1.1.0/Claude-upload.zip) や [Cowork用ファイル](https://github.com/takahideyamano/onenote-skills/releases/download/v1.1.0/SKILL.md) も個別に入手できます。
 
-WindowsのCodexやClaude Codeでデスクトップ版OneNoteを直接操作するには、[Windows補助版](https://github.com/takahideyamano/onenote-skills/releases/latest/download/OneNote-Windows-Helper.zip)を利用できます。標準版と補助版の `onenote-setup` は同じ環境に重複登録しないでください。他の11スキルを併用するときは「読み書きには `onenote-setup` のWindows補助版を使って」と指定します。補助版は既存セクションでの一覧取得、テキスト読み取り、ページ作成、追記に対応します。
+## 接続とプライバシー
 
-## アクセス権と検証範囲
+- スキルの登録だけでOneNoteのアクセス権が付与されることはありません。[CodexのOneNote接続](https://help.openai.com/en/articles/20001511-using-onenote-in-chatgpt-and-codex)の利用可否はアカウントや組織の設定によります。ブラウザーに切り替える前に確認します。接続できない場合は貼り付け用の下書きを用意できます。
+- ローカル用フォルダーには、デスクトップ版OneNoteとWindows PowerShell 5.1を使う[補助機能](skills/onenote-setup/references/windows.md)が入っています。ノートブックとセクションの一覧取得、テキストの読み取り、セクションやページの作成、追記ができます。スクリプトが制限されている場合は設定を変更せず、許可されたコネクタやアプリ操作機能があればそちらを使います。ClaudeとCoworkへのアップロード用ファイルにスクリプトは含まれません。
+- 新しいセクションにもノートブックの[共有設定](https://support.microsoft.com/ja-jp/onenote/onenote-help-and-learning/how-to-share-a-onenote-notebook)が適用されます。個人用の記録には非公開のノートを選んでください。定期レビューには、スケジュール機能と別途の承認が必要です。
 
-スキルを登録しても、OneNoteのアクセス権は増えません。別のAIで引き継ぐには、そのAIが同じノートを読める必要があります。共有ノート内のセクションは共有相手から見えるので、個人の記録には非公開のノートを使ってください。未接続なら手動で貼り付ける原稿を作成できます。
+## 検証範囲
 
-v1.0.0では、スキルの形式と配布ファイルの構成、未接続時のセットアップ案や記録の参照、Windows補助版の模擬データによる読み書きを確認しました。実際のノートへの一連の書き込み、Copilot Coworkでの動作、別端末との同期は未検証です。
+配布ファイルの構成、スキルの形式、リンクを確認し、模擬ノートでチャット間の引き継ぎとWindows補助機能をテストしました。実際のOneNoteへの一連の読み書き、Coworkでの動作、別端末との同期、組織ごとの利用制限は利用環境での確認が必要です。

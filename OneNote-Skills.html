@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Skill directory | OneNote Skills</title>
+<style>
+:root{--ink:#25243a;--accent:#62368c;--line:#ddd9e7;--base:#f6f5fa}
+*{box-sizing:border-box}
+body{margin:0;background:var(--base);color:var(--ink);font:16px/1.58 "Segoe UI",Arial,sans-serif;overflow-wrap:anywhere}
+main{width:min(1110px,91%);margin:auto;padding:0 0 30px}
+nav,footer,.number{display:flex;align-items:center;justify-content:space-between;gap:16px}
+nav,footer{padding:21px 0;color:var(--accent);font-weight:600;font-size:14px}
+nav{border-bottom:1px solid var(--line)}
+nav strong,.number,.kicker{font:600 12px/1.6 Consolas,monospace;letter-spacing:.05em}
+a{color:var(--accent);font-weight:600;text-underline-offset:3px}
+header{margin:34px 0 28px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(35px,5.1vw,62px);line-height:1.08;letter-spacing:-.04em;max-width:18em}
+header p{margin:14px 0;font-size:19px;max-width:41em;line-height:1.5;color:#474961}
+h2{font-size:26px;line-height:1.2;margin:31px 0 15px;letter-spacing:-.02em}
+h3{font-size:20px;line-height:1.28;margin:12px 0 8px}
+.kicker,.number{color:var(--accent)}
+.kicker{margin-bottom:10px}
+aside,blockquote{background:#eeebf8;padding:17px 20px;border-radius:0 12px 12px 0;border-left:4px solid var(--accent);margin:17px 0}
+blockquote{border-color:#34796c;background:#e2f1ee;color:#153d3a;font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+article{padding:20px;background:white;border:1px solid var(--line);border-radius:14px;display:flex;flex-direction:column}
+article:first-child{box-shadow:inset 0 4px #714197}
+article p{color:#45475c;margin:4px 0 16px;flex-grow:1}
+.number{letter-spacing:0;gap:10px;font-size:12px;align-items:flex-start}
+.number span{color:#585267;text-align:right}
+.actions{display:flex;flex-wrap:wrap;gap:8px 15px;border-top:1px solid #eeebf5;padding-top:12px;font-size:14px}
+code{font:600 .94em/1.45 Consolas,monospace;color:#582f79}
+dl{margin:0}
+dl div{display:grid;grid-template-columns:175px minmax(0,1fr);gap:20px;padding:14px 0;border-bottom:1px solid var(--line)}
+dt{font-weight:650}
+dd{margin:0}
+section>p+p,li+li{margin-top:12px}
+section>p,section>ol{max-width:58em}
+.single{max-width:860px}
+footer{margin-top:28px;border-top:1px solid var(--line)}
+@media(max-width:1000px){.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:685px){.grid,dl div{grid-template-columns:1fr}
+dl div{gap:4px}
+nav strong{font-size:11px}
+nav{align-items:start;gap:10px}
+article{padding:17px}
+header{margin-top:25px}
+header p{font-size:17px}
+h2{font-size:23px}}
+@media print{.grid{grid-template-columns:1fr 1fr}
+article{break-inside:avoid}
+.actions{display:none}}
+.links{display:flex;align-items:center;flex-wrap:wrap;gap:8px 20px}
+nav,footer{flex-wrap:wrap}
+a:focus-visible{outline:3px solid #34796c;outline-offset:4px}
+section>dl,aside,blockquote{max-width:58em}
+ol{padding-left:1.4em}
+li::marker{font-weight:700;color:var(--accent)}
+[id]{scroll-margin-top:20px}
+#browse+p{margin-bottom:15px}
+@media print{body{background:white}
+nav,footer{display:none}
+h2,h3{break-after:avoid}
+blockquote,dl div,li{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main>
+<nav id="top" aria-label="On this page">
+<strong>ONENOTE SKILLS &nbsp;/&nbsp; 1.1.0</strong>
+<div class="links"><a href="#browse">Browse 12 skills</a><a href="#install">Installation</a><a href="#setup">Setup choices</a><a href="#test">Test a new chat</a></div>
+</nav>
+<header>
+<div class="kicker">SKILL DIRECTORY &nbsp;/&nbsp; 12 SKILLS</div>
+<h1>What would you like to do?</h1>
+<p>For a one-time task, <a href="#browse">pick a skill</a> and try its example. To continue your work across chats, start with <a href="#install">onenote-setup</a>.</p>
+</header>
+<section aria-labelledby="start">
+<h2 id="start">Start a new chat</h2>
+<p>Once you’ve <a href="#install">installed the skill</a>, type <code>$onenote-setup</code> in Codex or <code>/onenote-setup</code> in Claude Code. In Claude or Copilot Cowork, ask for setup in your own words.</p>
+<blockquote>Help me set up OneNote for future chats. Show me which notebooks I can use and ask before making changes.</blockquote>
+<p>You don’t need to know the exact notebook name. Already set up? Ask the assistant to use your existing operating guide and review only what needs to change.</p>
+</section>
+<h2 id="browse">Choose a skill</h2>
+<p>Extract the entire <strong>OneNote-Skills.zip</strong> to use the local links. Each card includes a request you can try in a chat.</p>
+<section class="grid" aria-labelledby="browse"><article>
+<div class="number">01<span>onenote-setup</span></div>
+<h3>Set up OneNote</h3><p>Help me set up OneNote for future chats. Check for an existing guide and show me my notebook choices.</p>
+<div class="actions"><a href="skills/onenote-setup/SKILL.md">Instructions</a><a href="Claude/onenote-setup.zip" download>Claude ZIP</a><a href="Cowork/onenote-setup/SKILL.md" download>Cowork file</a></div>
+</article>
+<article>
+<div class="number">02<span>onenote-knowledge-capture</span></div>
+<h3>Knowledge capture</h3><p>Turn my notes into a decision record with the reasons, open questions, and next step. Show me a draft before saving.</p>
+<div class="actions"><a href="skills/onenote-knowledge-capture/SKILL.md">Instructions</a><a href="Claude/onenote-knowledge-capture.zip" download>Claude ZIP</a><a href="Cowork/onenote-knowledge-capture/SKILL.md" download>Cowork file</a></div>
+</article>
+<article>
+<div class="number">03<span>onenote-research-documentation</span></div>
+<h3>Research documentation</h3><p>Compare my travel options using the OneNote pages I selected. Cite the costs and travel times, and mark missing details.</p>
+<div class="actions"><a href="skills/onenote-research-documentation/SKILL.md">Instructions</a><a href="Claude/onenote-research-documentation.zip" download>Claude ZIP</a><a href="Cowork/onenote-research-documentation/SKILL.md" download>Cowork file</a></div>
+</article>
+<article>
+<div class="number">04<span>onenote-database-designer</span></div>
+<h3>Database designer</h3><p>Design a OneNote checklist for my library loans. Sort by due date and keep unknown dates separate.</p>
+<div class="actions"><a href="skills/onenote-database-designer/SKILL.md">Instructions</a><a href="Claude/onenote-database-designer.zip" download>Claude ZIP</a><a href="Cowork/onenote-database-designer/SKILL.md" download>Cowork file</a></div>
+</article>
+<article>
+<div class="number">05<span>onenote-weekly-project-digest</span></div>
+<h3>Weekly project digest</h3><p>Compare this week's learning notes with last week's. Show what changed, what is still open, and one next step.</p>
+<div class="actions"><a href="skills/onenote-weekly-project-digest/SKILL.md">Instructions</a><a href="Claude/onenote-weekly-project-digest.zip" download>Claude ZIP</a><a href="Cowork/onenote-weekly-project-digest/SKILL.md" download>Cowork file</a></div>
+</article>
+<article>
+<div class="number">06<span>onenote-organize-my-semester</span></div>
+<h3>Organize my semester</h3><p>Build a course index from these materials. Flag conflicting deadlines and show what to read next.</p>
+<div class="actions"><a href="skills/onenote-organize-my-semester/SKILL.md">Instructions</a><a href="Claude/onenote-organize-my-semester.zip" download>Claude ZIP</a><a href="Cowork/onenote-organize-my-semester/SKILL.md" download>Cowork file</a></div>
+</article>
+<article>
+<div class="number">07<span>onenote-meeting-prep</span></div>
+<h3>Meeting prep</h3><p>Read the previous book club notes and prepare a 30-minute agenda for choosing our next book.</p>
+<div class="actions"><a href="skills/onenote-meeting-prep/SKILL.md">Instructions</a><a href="Claude/onenote-meeting-prep.zip" download>Claude ZIP</a><a href="Cowork/onenote-meeting-prep/SKILL.md" download>Cowork file</a></div>
+</article>
+<article>
+<div class="number">08<span>onenote-set-up-my-project</span></div>
+<h3>Set up my project</h3><p>Create a draft home page for my first photo exhibition, with the goal, next steps, and links to the project notes.</p>
+<div class="actions"><a href="skills/onenote-set-up-my-project/SKILL.md">Instructions</a><a href="Claude/onenote-set-up-my-project.zip" download>Claude ZIP</a><a href="Cowork/onenote-set-up-my-project/SKILL.md" download>Cowork file</a></div>
+</article>
+<article>
+<div class="number">09<span>onenote-plan-marketing-campaigns</span></div>
+<h3>Plan marketing campaigns</h3><p>Work back from the exhibition opening to plan the poster and social posts. Keep approval separate from publication.</p>
+<div class="actions"><a href="skills/onenote-plan-marketing-campaigns/SKILL.md">Instructions</a><a href="Claude/onenote-plan-marketing-campaigns.zip" download>Claude ZIP</a><a href="Cowork/onenote-plan-marketing-campaigns/SKILL.md" download>Cowork file</a></div>
+</article>
+<article>
+<div class="number">10<span>onenote-create-my-team-handbook</span></div>
+<h3>Create my team handbook</h3><p>Use the reading group's notes to draft a guide for new members. Leave out private contact details.</p>
+<div class="actions"><a href="skills/onenote-create-my-team-handbook/SKILL.md">Instructions</a><a href="Claude/onenote-create-my-team-handbook.zip" download>Claude ZIP</a><a href="Cowork/onenote-create-my-team-handbook/SKILL.md" download>Cowork file</a></div>
+</article>
+<article>
+<div class="number">11<span>onenote-build-my-engineering-wiki</span></div>
+<h3>Build my engineering wiki</h3><p>Build an index for my project's setup instructions and design decisions. Flag outdated instructions.</p>
+<div class="actions"><a href="skills/onenote-build-my-engineering-wiki/SKILL.md">Instructions</a><a href="Claude/onenote-build-my-engineering-wiki.zip" download>Claude ZIP</a><a href="Cowork/onenote-build-my-engineering-wiki/SKILL.md" download>Cowork file</a></div>
+</article>
+<article>
+<div class="number">12<span>onenote-spec-to-implementation</span></div>
+<h3>Spec to implementation</h3><p>Break this search specification into implementation tasks and acceptance tests. Flag any unresolved requirements.</p>
+<div class="actions"><a href="skills/onenote-spec-to-implementation/SKILL.md">Instructions</a><a href="Claude/onenote-spec-to-implementation.zip" download>Claude ZIP</a><a href="Cowork/onenote-spec-to-implementation/SKILL.md" download>Cowork file</a></div>
+</article></section>
+<section aria-labelledby="install">
+<h2 id="install">Install the skills you want</h2>
+<p>Extract <strong>OneNote-Skills.zip</strong> and choose your app below. To install another skill, use its folder or the upload links on its card. If you downloaded the GitHub source, look under <code>skills/</code> for the original folders or <a href="https://github.com/takahideyamano/onenote-skills/releases/latest">get the packaged uploads</a>.</p>
+<dl>
+<div><dt>Codex</dt><dd>Copy the entire <code>skills/onenote-setup</code> folder into <code>~/.agents/skills/</code>. You can <a href="skills/onenote-setup/SKILL.md">read the setup instructions</a> first.</dd></div>
+<div><dt>Claude Code</dt><dd>Copy the same folder into <code>~/.claude/skills/</code>.</dd></div>
+<div><dt>Claude</dt><dd>In Customize → Skills, upload <a href="Claude/onenote-setup.zip" download>Claude/onenote-setup.zip</a>. Keep this inner ZIP compressed.</dd></div>
+<div><dt>Copilot Cowork</dt><dd>If your Microsoft 365 account supports custom skills, use Plugins → Add → Upload and choose <a href="Cowork/onenote-setup/SKILL.md" download>Cowork/onenote-setup/SKILL.md</a>.</dd></div>
+</dl>
+<aside>On Windows, enter <code>%USERPROFILE%</code> in File Explorer to open your home folder (<code>~</code>). Keep <code>SKILL.md</code> directly inside the <code>onenote-setup</code> folder.</aside>
+</section>
+<section aria-labelledby="setup">
+<h2 id="setup">Choose how to use OneNote</h2>
+<ol>
+<li><strong>Check access.</strong> Installing a skill grants no access. Setup checks for an authorized connector. On Windows, you can choose the desktop app or the optional local helper if your device permits it. Setup asks before switching to a browser. Without access, you can still get an unsaved draft.</li>
+<li><strong>Choose a notebook.</strong> Select a notebook and section from the permitted choices. If listing is unavailable, you can provide a link. Check who can see the notebook. A new section inherits its sharing settings.</li>
+<li><strong>Review the plan.</strong> The operating guide records where to look and what to keep or exclude. A handoff page can capture decisions, progress and next steps. Review the proposed pages and choose how future chats should use them.</li>
+</ol>
+<dl>
+<div><dt>Auto</dt><dd>Automatically read relevant notes and save lasting decisions or progress within the scope you approve.</dd></div>
+<div><dt>Ask before saving</dt><dd>Read relevant notes automatically. Ask for approval before saving unless you already requested that exact change.</dd></div>
+<div><dt>Manual</dt><dd>Read or save notes only when you explicitly ask.</dd></div>
+</dl>
+<aside><strong>Optional Windows helper.</strong> The setup folder includes <a href="skills/onenote-setup/references/windows.md">Windows instructions</a> and <a href="skills/onenote-setup/scripts/OneNoteBridge.ps1" download>OneNoteBridge.ps1</a> for local use with Codex or Claude Code. Use it only if your device permits it. Leave PowerShell execution policy unchanged.</aside>
+</section>
+<section aria-labelledby="test">
+<h2 id="test">Test a new chat</h2>
+<p>For automatic recall, your app needs <a href="skills/onenote-setup/references/continuity.md">personal instructions</a> that tell it when to look in OneNote. Setup shows the exact text and where it goes, then asks for separate approval. You can add it yourself or skip it and ask for notes manually.</p>
+<p>Choose a harmless detail found only in an approved note. Open a fresh chat in the same app and ask about the topic without naming OneNote or giving away the answer. Here’s an example for a photography journal.</p>
+<blockquote>What did I decide to try on my next photo walk, and why? Show me the source. Leave everything unchanged.</blockquote>
+<p>Check that the assistant read the right page and gave the correct answer. If recall works only on request, review access and personal instructions. In Manual mode, expect no lookup until you ask. Each app needs its own access.</p>
+<p>To check Auto saving separately, agree on a harmless test, then state a new decision without asking for a save. Check that it appears once in the approved location.</p>
+<p><strong>Optional review.</strong> After the test, you can request a one-time review. A recurring review needs a scheduler and your separate approval of the schedule.</p>
+</section>
+<footer><a href="https://github.com/takahideyamano/onenote-skills">View on GitHub</a><a href="#top">Back to top ↑</a></footer>
+</main>
+</body>
+</html>
