@@ -1,0 +1,4 @@
+interface:
+  display_name: "Database designer"
+  short_description: "Design OneNote tables and checklists for tracking"
+  default_prompt: "Use $onenote-database-designer. Design a OneNote checklist for my library loans. Sort by due date and keep unknown dates separate."

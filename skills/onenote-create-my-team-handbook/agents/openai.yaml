@@ -1,0 +1,4 @@
+interface:
+  display_name: "Create my team handbook"
+  short_description: "Write a handbook for a group, club, or team"
+  default_prompt: "Use $onenote-create-my-team-handbook. Use the reading group's notes to draft a guide for new members. Leave out private contact details."

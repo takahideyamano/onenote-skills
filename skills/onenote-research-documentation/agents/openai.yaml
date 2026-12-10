@@ -1,0 +1,4 @@
+interface:
+  display_name: "Research documentation"
+  short_description: "Compare OneNote sources and cite the evidence"
+  default_prompt: "Use $onenote-research-documentation. Compare my travel options using the OneNote pages I selected. Cite the costs and travel times, and mark missing details."

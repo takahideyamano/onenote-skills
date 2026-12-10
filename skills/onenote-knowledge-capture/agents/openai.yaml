@@ -1,0 +1,4 @@
+interface:
+  display_name: "Knowledge capture"
+  short_description: "Save decisions, recall notes, and resume a topic"
+  default_prompt: "Use $onenote-knowledge-capture. Turn my notes into a decision record with the reasons, open questions, and next step. Show me a draft before saving."

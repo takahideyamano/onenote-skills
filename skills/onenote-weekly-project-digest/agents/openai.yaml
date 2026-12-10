@@ -1,0 +1,4 @@
+interface:
+  display_name: "Weekly project digest"
+  short_description: "Compare weekly progress and identify next steps"
+  default_prompt: "Use $onenote-weekly-project-digest. Compare this week's learning notes with last week's. Show what changed, what is still open, and one next step."

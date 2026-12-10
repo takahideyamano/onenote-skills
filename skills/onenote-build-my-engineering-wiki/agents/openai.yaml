@@ -1,0 +1,4 @@
+interface:
+  display_name: "Build my engineering wiki"
+  short_description: "Connect technical guides and design decisions"
+  default_prompt: "Use $onenote-build-my-engineering-wiki. Build an index for my project's setup instructions and design decisions. Flag outdated instructions."

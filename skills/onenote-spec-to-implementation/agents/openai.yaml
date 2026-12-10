@@ -1,0 +1,4 @@
+interface:
+  display_name: "Spec to implementation"
+  short_description: "Connect requirements to tasks and acceptance tests"
+  default_prompt: "Use $onenote-spec-to-implementation. Break this search specification into implementation tasks and acceptance tests. Flag any unresolved requirements."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Plan marketing campaigns"
+  short_description: "Plan a campaign across channels and dates"
+  default_prompt: "Use $onenote-plan-marketing-campaigns. Work back from the exhibition opening to plan the poster and social posts. Keep approval separate from publication."

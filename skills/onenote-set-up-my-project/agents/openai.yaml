@@ -1,0 +1,4 @@
+interface:
+  display_name: "Set up my project"
+  short_description: "Bring goals, actions, and project notes together"
+  default_prompt: "Use $onenote-set-up-my-project. Create a draft home page for my first photo exhibition, with the goal, next steps, and links to the project notes."

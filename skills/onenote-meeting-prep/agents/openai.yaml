@@ -1,0 +1,4 @@
+interface:
+  display_name: "Meeting prep"
+  short_description: "Prepare an agenda and carry over open decisions"
+  default_prompt: "Use $onenote-meeting-prep. Read the previous book club notes and prepare a 30-minute agenda for choosing our next book."

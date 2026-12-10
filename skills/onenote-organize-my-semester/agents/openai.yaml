@@ -1,0 +1,4 @@
+interface:
+  display_name: "Organize my semester"
+  short_description: "Organize courses, deadlines, and reading in OneNote"
+  default_prompt: "Use $onenote-organize-my-semester. Build a course index from these materials. Flag conflicting deadlines and show what to read next."

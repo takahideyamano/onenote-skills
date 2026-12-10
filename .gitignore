@@ -1,0 +1,15 @@
+# Keep local OneNote data and transient files out of Git.
+*.[oO][nN][eE]
+*.onetoc2
+*.onepkg
+*.onetmp
+*.onebin
+*.log
+*.zip
+.env
+.env.*
+request*.json
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

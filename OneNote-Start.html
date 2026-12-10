@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Setup guide | OneNote Skills</title>
+<style>:root{--ink:#25243a;--accent:#62368c;--line:#ddd9e7;--base:#f6f5fa}*{box-sizing:border-box}body{margin:0;background:var(--base);color:var(--ink);font:16px/1.58 "Segoe UI",Arial,sans-serif;overflow-wrap:anywhere}main{width:min(1110px,91%);margin:auto;padding:0 0 30px}nav,footer,.number{display:flex;align-items:center;justify-content:space-between;gap:16px}nav,footer{padding:21px 0;color:var(--accent);font-weight:600;font-size:14px}nav{border-bottom:1px solid var(--line)}nav strong,.number,.kicker{font:600 12px/1.6 Consolas,monospace;letter-spacing:.05em}a{color:var(--accent);font-weight:600;text-underline-offset:3px}header{margin:34px 0 28px}h1,h2,h3,p{margin:0}h1{font-size:clamp(35px,5.1vw,62px);line-height:1.08;letter-spacing:-.04em;max-width:18em}header p{margin:14px 0;font-size:19px;max-width:41em;line-height:1.5;color:#474961}h2{font-size:26px;line-height:1.2;margin:31px 0 15px;letter-spacing:-.02em}h3{font-size:20px;line-height:1.28;margin:12px 0 8px}.kicker,.number{color:var(--accent)}.kicker{margin-bottom:10px}aside,blockquote{background:#eeebf8;padding:17px 20px;border-radius:0 12px 12px 0;border-left:4px solid var(--accent);margin:17px 0}blockquote{border-color:#34796c;background:#e2f1ee;color:#153d3a;font-size:17px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}article{padding:20px;background:white;border:1px solid var(--line);border-radius:14px;display:flex;flex-direction:column}article:first-child{box-shadow:inset 0 4px #714197}article p{color:#45475c;margin:4px 0 16px;flex-grow:1}.number{letter-spacing:0;gap:10px;font-size:12px;align-items:flex-start}.number span{color:#585267;text-align:right}.actions{display:flex;flex-wrap:wrap;gap:8px 15px;border-top:1px solid #eeebf5;padding-top:12px;font-size:14px}code{font:600 .94em/1.45 Consolas,monospace;color:#582f79}dl{margin:0}dl div{display:grid;grid-template-columns:175px 1fr;gap:20px;padding:14px 0;border-bottom:1px solid var(--line)}dt{font-weight:650}dd{margin:0}section>p+p,li+li{margin-top:12px}section>p,section>ol{max-width:58em}.single{max-width:860px}footer{margin-top:28px;border-top:1px solid var(--line)}@media(max-width:1000px){.grid{grid-template-columns:1fr 1fr}}@media(max-width:685px){.grid,dl div{grid-template-columns:1fr}dl div{gap:4px}nav strong{font-size:11px}nav{align-items:start}nav a{text-align:right}article{padding:17px}header{margin-top:25px}header p{font-size:17px}h2{font-size:23px}}@media print{.grid{grid-template-columns:1fr 1fr}article{break-inside:avoid}.actions{display:none}}</style>
+</head>
+<body><main class="single">
+<nav id="top"><strong>ONENOTE SKILLS　/　1.0.0</strong><a href="#install">Installation ↓</a></nav>
+<header><div class="kicker">STANDARD EDITION</div><h1>Set up OneNote</h1><p>Choose where to keep your notes and what another chat can read. You can preview setup before changing anything.</p></header>
+<section id="install"><h2>Install the setup skill</h2>
+<dl>
+<div><dt>Codex</dt><dd>Copy <code>onenote-setup</code> into <code>~/.agents/skills/</code>. Open a new chat and type <code>$onenote-setup</code>.</dd></div>
+<div><dt>Claude Code</dt><dd>Copy the same folder into <code>~/.claude/skills/</code> and use <code>/onenote-setup</code>.</dd></div>
+<div><dt>Claude</dt><dd>In Customize → Skills, upload <a href="Claude-upload.zip">Claude-upload.zip</a>. Leave this individual ZIP compressed.</dd></div>
+<div><dt>Copilot Cowork</dt><dd>If your Microsoft 365 account supports custom skills, open Plugins → Add → Upload and choose <a href="onenote-setup/SKILL.md">onenote-setup/SKILL.md</a>.</dd></div>
+</dl>
+<aside>On Windows, <code>%USERPROFILE%</code> opens the home directory shown as <code>~</code>. Keep the skill folder directly under the client's skills directory.</aside>
+</section><section><h2>Choose what to keep</h2><p><strong>Guide only</strong> records where to look and when saving is allowed. <strong>Cross-chat continuity</strong> also lets you choose preferences, decisions, study progress and other notes to carry forward. Begin with saving on request.</p><blockquote>Help me set up OneNote for future chats. Check my existing guide first. Show the notebook, audience and proposed changes before saving anything.</blockquote><p>Personal instructions and scheduled reviews are separate choices. If a connection is unavailable, ask for a draft you can paste manually.</p></section><section><h2>Pick up where you left off</h2>
+<p>Open another chat with access to the same page. Use <code>onenote-knowledge-capture</code> for day-to-day notes and recall, or ask the assistant to read the page directly.</p>
+<blockquote>Read my photography notes. What did I decide to try next, and why? Leave the page unchanged.</blockquote>
+<p>Check the source page and the answer. Each assistant needs its own permission to read the notebook. A new section in a shared notebook is visible to the same audience. Keep private notes and links in a private notebook.</p></section>
+<footer><a href="https://github.com/takahideyamano/onenote-skills">View on GitHub</a><a href="#top">Back to top ↑</a></footer>
+</main></body></html>
