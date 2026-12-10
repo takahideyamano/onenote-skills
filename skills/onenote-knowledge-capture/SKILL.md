@@ -11,7 +11,7 @@ Reply in the user's language. Preserve the user's existing notebook, section, an
 
 An explicit one-off request works in every mode and needs no setup. Follow its scope without changing future settings. A request to draft, preview, or look something up grants no permission to save. Honor “do not save,” “use only this chat,” exclusions, and later corrections across all participating skills.
 
-For unprompted recall or capture, first check this client's active personal instructions. If enabled, read the verified guide at the configured location. Use only the overlap of the user's intent, enabled settings, guide, and actual access. Check the account, connection, topic, sources, destination, and audience. If the guide is missing, inaccessible, or inconsistent with the settings, skip the affected automatic action. Continue the requested work with the available evidence. Installing a skill or finding a guide grants no access.
+For unprompted recall or capture, first check this client's active personal instructions. If enabled, read the verified guide at the configured location. Use only the overlap of the user's intent, enabled settings, guide, and actual access. Check the account, connection, topic, sources, destination, and audience. Resolve the handoff, documents and procedures from their verified paths. They may be in different sections. Never infer a path from the guide’s parent, recreate a missing section during recall, or fall back to a previous destination. If the guide is missing, inaccessible, or inconsistent with the settings, skip the affected automatic action. Continue the requested work with the available evidence. Installing a skill or finding a guide grants no access.
 
 | User's choice | Recall | Save |
 | --- | --- | --- |

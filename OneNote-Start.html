@@ -57,7 +57,7 @@ blockquote,dl div,li{break-inside:avoid}}
 <body>
 <main class="single">
 <nav id="top" aria-label="On this page">
-<strong>ONENOTE SKILLS &nbsp;/&nbsp; 1.1.0</strong>
+<strong>ONENOTE SKILLS &nbsp;/&nbsp; 1.2.0</strong>
 <div class="links"><a href="#install">Installation</a><a href="#setup">Setup choices</a><a href="#test">Test a new chat</a></div>
 </nav>
 <header>
@@ -68,8 +68,8 @@ blockquote,dl div,li{break-inside:avoid}}
 <section aria-labelledby="start">
 <h2 id="start">Start a new chat</h2>
 <p>Once you’ve <a href="#install">installed the skill</a>, type <code>$onenote-setup</code> in Codex or <code>/onenote-setup</code> in Claude Code. In Claude or Copilot Cowork, ask for setup in your own words.</p>
-<blockquote>Help me set up OneNote for future chats. Show me which notebooks I can use and ask before making changes.</blockquote>
-<p>You don’t need to know the exact notebook name. Already set up? Ask the assistant to use your existing operating guide and review only what needs to change.</p>
+<blockquote>Help me keep a photography journal in OneNote. Show me my notebook choices. I’d like future chats to read relevant notes and ask before saving.</blockquote>
+<p>Setup looks for your existing guide and handoff. You can leave the section names to the assistant.</p>
 </section>
 <section aria-labelledby="install">
 <h2 id="install">Install the setup skill</h2>
@@ -86,9 +86,15 @@ blockquote,dl div,li{break-inside:avoid}}
 <h2 id="setup">Choose how to use OneNote</h2>
 <ol>
 <li><strong>Check access.</strong> Installing a skill grants no access. Setup checks for an authorized connector. On Windows, you can choose the desktop app or the optional local helper if your device permits it. Setup asks before switching to a browser. Without access, you can still get an unsaved draft.</li>
-<li><strong>Choose a notebook.</strong> Select a notebook and section from the permitted choices. If listing is unavailable, you can provide a link. Check who can see the notebook. A new section inherits its sharing settings.</li>
-<li><strong>Review the plan.</strong> The operating guide records where to look and what to keep or exclude. A handoff page can capture decisions, progress and next steps. Review the proposed pages and choose how future chats should use them.</li>
+<li><strong>Choose a notebook.</strong> Pick from the list or provide a link if the list is unavailable. Check who can see it. New sections inherit the notebook’s sharing settings.</li>
+<li><strong>Decide what to keep.</strong> Tell the assistant what you’ll use OneNote for and choose a mode below. You don’t need to pick or name sections. If approval is needed, review the notebook changes together.</li>
 </ol>
+<p>Setup reuses your guide and handoff, even if they share a section. If your connection allows it, setup creates only the missing sections and pages. It chooses names automatically unless you specify your own. If you ask for a new destination, the old pages stay untouched.</p>
+<aside><strong>Default sections and pages</strong><br>
+<strong>Documents → 00 Operating Guide</strong> records where to look and what to keep or exclude.<br>
+<strong>Memories → Handoff</strong> holds decisions, progress and next steps. Guide-only setup skips <strong>Memories</strong>.<br>
+Setup adds a <strong>Skills</strong> section only if you explicitly ask to save a specific procedure for reuse.</aside>
+<h3>How future chats use OneNote</h3>
 <dl>
 <div><dt>Auto</dt><dd>Automatically read relevant notes and save lasting decisions or progress within the scope you approve.</dd></div>
 <div><dt>Ask before saving</dt><dd>Read relevant notes automatically. Ask for approval before saving unless you already requested that exact change.</dd></div>

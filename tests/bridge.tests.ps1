@@ -37,6 +37,7 @@ Add-Member -InputObject $app -MemberType ScriptMethod -Name GetHierarchy -Value 
             'unsafe' { $output.Value='<!DOCTYPE x><one:Notebooks '+$tag+'/>'; return }
             'schema' { $output.Value='<Notebooks xmlns="urn:other"/>'; return }
             'empty' { $output.Value='<one:Notebooks '+$tag+'/>'; return }
+            'layout' { $output.Value='<one:Notebooks '+$tag+'><one:Notebook ID="B" name="Sample book"/></one:Notebooks>'; return }
         }
         $output.Value='<one:Notebooks '+$tag+'><one:Notebook ID="B" name="Sample book" path="hidden-path"/><one:Notebook ID="B2" name="Second book"/></one:Notebooks>'
         return
@@ -56,6 +57,10 @@ Add-Member -InputObject $app -MemberType ScriptMethod -Name GetHierarchy -Value 
             '<one:SectionGroup ID="G4" name="Trash" isRecycleBin="true"><one:Section ID="V" name="Deleted"/></one:SectionGroup>'+
             '<one:Section ID="L" name="Protected" locked="true"/>'+
             '<one:Section ID="D" name="Discarded" isDeletedPages="true"/>'+$other+$script:sectionXml+'</one:Notebook>'
+        return
+    }
+    if ($scope -eq 4 -and $script:mode -eq 'layout' -and $id -cin @('DOC','MEM')) {
+        $output.Value='<one:Section '+$tag+' ID="'+$id+'"/>'
         return
     }
     if ($scope -eq 4 -and $id -ceq 'S') {
@@ -82,7 +87,16 @@ Add-Member -InputObject $app -MemberType ScriptMethod -Name GetHierarchy -Value 
 Add-Member -InputObject $app -MemberType ScriptMethod -Name OpenHierarchy -Value {
     param($leaf,$parent,$output,$kind)
     $script:opens++
-    if ($leaf -cne 'Research & practice.one' -or $parent -cne 'B' -or $kind -ne 3) { throw 'Unexpected creation arguments' }
+    if ($parent -cne 'B' -or $kind -ne 3) { throw 'Unexpected creation arguments' }
+    if ($script:mode -eq 'layout') {
+        switch -CaseSensitive ($leaf) {
+            'Documents.one' { $output.Value='DOC'; $script:sectionXml+='<one:Section ID="DOC" name="Documents"/>' }
+            'Memories.one' { $output.Value='MEM'; $script:sectionXml+='<one:Section ID="MEM" name="Memories"/>' }
+            default { throw 'Unexpected layout section' }
+        }
+        return
+    }
+    if ($leaf -cne 'Research & practice.one') { throw 'Unexpected section leaf' }
     $output.Value='NEW'
     $child='<one:Section ID="NEW" name="Research &amp; practice"/>'
     $script:sectionXml=switch ($script:mode) {
@@ -257,6 +271,54 @@ Test-Request $new -Write
 Assert-True ($state.verified -and $state.sectionId -ceq 'NEW' -and $state.notebookId -ceq 'B') 'Section was not verified'
 Test-Request $new 'SECTION_NAME_COLLISION' -Write
 Assert-True ($script:opens -eq 8 -and !$script:contentReads) 'Duplicate section write or page read'
+
+# Model a setup interrupted after the first approved section. Each request
+# starts with a fresh write gate, while the mock notebook retains its contents.
+$script:mode='layout'
+$script:sectionXml=''
+$before=$script:opens
+Test-Request @{action='list-notebooks'}
+Assert-True ($state.notebooks.Count -eq 1 -and $state.notebooks[0].notebookId -ceq 'B') 'Expected a single open notebook'
+$discover=@{action='list-sections';notebookId='B'}
+Test-Request $discover
+$originalSections=$state.sections | ConvertTo-Json -Compress -Depth 4
+Assert-True ($state.sections[0].name -ceq 'Inbox' -and $state.sections[0].sectionId -ceq 'S') 'Missing unrelated section'
+$rootWrite=@{action='create-section';notebookId='B';notebook='Sample book'}
+$documents=$rootWrite+@{section='Documents'}
+$memories=$rootWrite+@{section='Memories'}
+Test-Request $documents -Write
+Assert-True ($state.verified -and $state.sectionId -ceq 'DOC' -and $state.notebookId -ceq 'B') 'Documents was not verified'
+Test-Request $memories 'WRITE_GATE_REQUIRED'
+Test-Request $discover
+$found=@($state.sections | Where-Object { $_.name -ceq 'Documents' })
+Assert-True ($found.Count -eq 1 -and $found[0].sectionId -ceq 'DOC' -and !$found[0].groups.Count -and
+    !@($state.sections | Where-Object { $_.name -ceq 'Memories' }).Count) 'Incorrect layout after interruption'
+Test-Request @{action='verify';notebookId='B';sectionId=$found[0].sectionId}
+Assert-True ($state.verified -and $script:opens -eq ($before+1)) 'Rechecking Documents repeated a write'
+Test-Request $memories -Write
+Assert-True ($state.verified -and $state.sectionId -ceq 'MEM' -and $state.notebookId -ceq 'B') 'Memories was not verified'
+
+# Check the finished layout and a later read-only rerun using rediscovered IDs.
+foreach ($pass in 1..2) {
+    Test-Request $discover
+    $sections=$state.sections
+    $untouched=$sections | Where-Object { $_.sectionId -cnotin @('DOC','MEM') } | ConvertTo-Json -Compress -Depth 4
+    Assert-True ($untouched -ceq $originalSections) 'Setup changed unrelated sections or groups'
+    foreach ($target in @(@{name='Documents';id='DOC'},@{name='Memories';id='MEM'})) {
+        $found=@($sections | Where-Object { $_.name -ceq $target.name })
+        Assert-True ($found.Count -eq 1 -and !$found[0].groups.Count -and $found[0].sectionId -ceq $target.id) 'Wrong root section'
+        $destination=@{notebookId='B';sectionId=$found[0].sectionId}
+        Test-Request ($destination+@{action='verify'})
+        Assert-True ($state.verified -and $state.sectionId -ceq $target.id) 'Section failed re-verification'
+        Test-Request ($destination+@{action='list'})
+        Assert-True (!$state.pages.Count) 'Unexpected pages in a new section'
+    }
+}
+Test-Request $documents 'SECTION_NAME_COLLISION' -Write
+Test-Request ($rootWrite+@{section='memories'}) 'SECTION_NAME_COLLISION' -Write
+Assert-True ($script:opens -eq ($before+2) -and !$script:creates -and !$script:updates -and !$script:contentReads) 'Unexpected layout write or content read'
+$script:mode=''
+$script:sectionXml=''
 
 # Page operations retain the original append-only contract.
 Test-Request ($ids+@{action='list'})

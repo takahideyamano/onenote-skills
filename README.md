@@ -1,14 +1,27 @@
 # OneNote Skills
 
-[日本語ガイド](README.ja.md) · **[Get all 12 skills](https://github.com/takahideyamano/onenote-skills/releases/download/v1.1.0/OneNote-Skills.zip)** · [Setup only](https://github.com/takahideyamano/onenote-skills/releases/download/v1.1.0/OneNote-Setup.zip) · [v1.1.0](https://github.com/takahideyamano/onenote-skills/releases/tag/v1.1.0)
+[日本語ガイド](README.ja.md) · **[Get all 12 skills](https://github.com/takahideyamano/onenote-skills/releases/download/v1.2.0/OneNote-Skills.zip)** · [Setup only](https://github.com/takahideyamano/onenote-skills/releases/download/v1.2.0/OneNote-Setup.zip) · [v1.2.0](https://github.com/takahideyamano/onenote-skills/releases/tag/v1.2.0)
 
 Pick up a project in a new chat, keep a reading journal or trace a decision back to its source. Use OneNote with Codex, Claude or Microsoft 365 Copilot Cowork. For a single note or lookup, start with [knowledge capture](skills/onenote-knowledge-capture/SKILL.md). No setup is required for one-off work.
 
 ## Start here
 
 1. [Install the skills](#installation). Open a new chat. In Codex, try **`$onenote-setup`**. In Claude Code, use **`/onenote-setup`**.
-2. Choose an available connection and a notebook you recognize. Setup checks the audience, shows the sections it can access and looks for an existing operating guide and handoff. Review the proposed changes before anything is saved.
-3. Choose how to use your notes. For either automatic mode, review the exact [personal instructions](skills/onenote-setup/references/continuity.md) for this client. You can approve the edit, paste the text yourself or skip it. With no active instructions, a saved guide is still available on request.
+2. Choose a notebook, say what you want to keep and select a mode below. Check who can see the notebook. You don’t need to pick or name any sections.
+3. If approval is needed, review the notebook changes together. For automatic recall, review the [personal instructions](skills/onenote-setup/references/continuity.md) separately. You can approve the edit, paste the text yourself or skip it and ask for notes manually.
+
+**Where your notes go**
+
+Setup reuses your operating guide and handoff, even if they share a section. If your connection allows it, setup creates only the missing sections and pages. It chooses names automatically unless you specify your own. If you ask for a new destination, the old pages stay untouched.
+
+| Default section → page | What it contains |
+| --- | --- |
+| **Documents → 00 Operating Guide** | Where to look, what to keep and what to exclude |
+| **Memories → Handoff** | Decisions, progress and next steps for future chats |
+
+Guide-only setup skips **Memories**. Setup adds a **Skills** section only if you explicitly ask to save a specific procedure for reuse.
+
+**How future chats use OneNote**
 
 | Mode | When to read | When to save |
 | --- | --- | --- |
@@ -49,7 +62,7 @@ Choose a skill to see how it works and what it can save to OneNote.
 
 ## Installation
 
-Download [OneNote-Skills.zip](https://github.com/takahideyamano/onenote-skills/releases/download/v1.1.0/OneNote-Skills.zip), extract it, and open `OneNote-Skills.html`. Pick the skills you want. The ZIP includes complete folders for local use, individual Claude ZIPs, and self-contained Markdown files for single-file imports.
+Download [OneNote-Skills.zip](https://github.com/takahideyamano/onenote-skills/releases/download/v1.2.0/OneNote-Skills.zip), extract it, and open `OneNote-Skills.html`. Pick the skills you want. The ZIP includes complete folders for local use, individual Claude ZIPs, and self-contained Markdown files for single-file imports.
 
 | Client | How to install | Try it |
 | --- | --- | --- |
@@ -58,9 +71,9 @@ Download [OneNote-Skills.zip](https://github.com/takahideyamano/onenote-skills/r
 | [Claude](https://support.claude.com/en/articles/12512198-how-to-create-custom-skills) | In Customize → Skills, upload one ZIP from `Claude/` without extracting that inner ZIP. | Choose `Claude/onenote-setup.zip` for setup. |
 | [Microsoft 365 Copilot Cowork](https://learn.microsoft.com/en-us/copilot/cowork/cowork-customize) | If custom skill uploads are available, use Plugins → Add → Upload for each `Cowork/<skill-name>/SKILL.md`. | Choose `Cowork/onenote-setup/SKILL.md` for setup. |
 
-In Windows Explorer, `%USERPROFILE%` opens your home folder. For Codex, the installed path should end in `.agents\skills\onenote-setup\SKILL.md`. When installing from source, use complete folders under `skills/`. The [release](https://github.com/takahideyamano/onenote-skills/releases/tag/v1.1.0) includes the ready-to-upload files.
+In Windows Explorer, `%USERPROFILE%` opens your home folder. For Codex, the installed path should end in `.agents\skills\onenote-setup\SKILL.md`. When installing from source, use complete folders under `skills/`. The [release](https://github.com/takahideyamano/onenote-skills/releases/tag/v1.2.0) includes the ready-to-upload files.
 
-For setup alone, get the [setup kit](https://github.com/takahideyamano/onenote-skills/releases/download/v1.1.0/OneNote-Setup.zip) and open `OneNote-Start.html` after extraction. You can also get the [Claude ZIP](https://github.com/takahideyamano/onenote-skills/releases/download/v1.1.0/Claude-upload.zip) or [Cowork file](https://github.com/takahideyamano/onenote-skills/releases/download/v1.1.0/SKILL.md) directly.
+For setup alone, get the [setup kit](https://github.com/takahideyamano/onenote-skills/releases/download/v1.2.0/OneNote-Setup.zip) and open `OneNote-Start.html` after extraction. You can also get the [Claude ZIP](https://github.com/takahideyamano/onenote-skills/releases/download/v1.2.0/Claude-upload.zip) or [Cowork file](https://github.com/takahideyamano/onenote-skills/releases/download/v1.2.0/SKILL.md) directly.
 
 ## Connections and privacy
 

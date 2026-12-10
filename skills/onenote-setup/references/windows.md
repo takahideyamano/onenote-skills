@@ -7,7 +7,7 @@ This optional route works on a local Windows host with desktop OneNote, its COM 
 1. Confirm the user chose local app access, the host can run local tools, and the device permits this helper. The user can also choose an approved connector or manual setup. Do not prompt for a browser login when they specifically chose the desktop app.
 2. In **Windows PowerShell 5.1**, check `$PSVersionTable.PSVersion` and `Get-ExecutionPolicy`. Use `Get-ExecutionPolicy -List` only for diagnosis. If the policy is Restricted, the helper cannot be run. If a required signature, application control or administrative rule blocks execution, stop this route. Do not change or bypass a policy, remove file protections, or copy the script into a command. Tell the user which approved alternative remains.
 3. When allowed, run `diagnose` first. It probes COM and the open notebook hierarchy without returning notebook names or page data. An empty list means no usable notebook was discovered. Ask the user to open the intended notebook in the desktop app, then try discovery again. No access to the app is established if this check fails.
-4. Use `list-notebooks` and `list-sections` with permission to show the user real choices. Scope each query to the chosen account and notebook as far as the interface permits. Notebook names and COM IDs cannot prove account ownership, privacy, cloud sync or write access. When multiple accounts are open, do not enumerate across them without permission. Prefer a precise supplied destination when discovery would reveal unrelated names.
+4. Use `list-notebooks` and `list-sections` within the approved scope. Offer notebook choices only. Resolve section paths internally using the setup layout. Scope each query to the chosen account and notebook as far as the interface permits. Notebook names and COM IDs cannot prove account ownership, privacy, cloud sync or write access. When multiple accounts are open, do not enumerate across them without permission. Prefer a precise supplied destination when discovery would reveal unrelated names.
 
 Do not transmit notebook metadata to another service or place it in diagnostic logs. Use page contents only for the authorized task. A connector and desktop COM use different identifiers. If the route changes, locate the approved destination again.
 
@@ -39,7 +39,7 @@ Choose a `notebookId` from `notebooks` using the displayed `name`. Never infer a
 {"action":"list-sections","notebookId":"B"}
 ```
 
-Use `sections` with `name`, parent `groups` and `sectionId`. Disambiguate duplicate section names with the group path. If the user supplied both exact names, a shorter route is available.
+Use `sections` with `name`, parent `groups` and `sectionId`. Resolve duplicate names through verified parent IDs, group paths and guide links. Show choices only if ambiguity remains. If the user supplied both exact names, a shorter route is available.
 
 ```json
 {"action":"find","notebook":"Learning journal","section":"AI notes"}
@@ -68,10 +68,10 @@ Use the returned `title`, `text` and `revision`. If `linkAvailable` is true, use
 ## Write within the approved scope
 
 ```json
-{"action":"create-section","notebookId":"B","notebook":"Learning journal","section":"AI notes"}
+{"action":"create-section","notebookId":"B","notebook":"Learning journal","section":"Documents"}
 ```
 
-Use an existing open notebook's exact current name and ID. Create only one new root-level section with a plain name, up to 80 characters. No paths, group targets or file extensions. Confirm that the resulting section will have the intended audience. If the notebook already contains that name, list the sections and clarify rather than renaming or merging them. The desktop API can open an existing section in a race. After a successful check, confirm the returned hierarchy and inspect existing pages before continuing. Never claim exclusive creation.
+Use an existing open notebook's exact current name and ID. Create only one new root-level section with a plain name, up to 80 characters. No paths, group targets or file extensions. Confirm that the resulting section will have the intended audience. Plan names and handle occupied defaults as described in the setup skill. Send one request per missing section under the same approved plan. Refresh the hierarchy before each request. Keep separate IDs for the guide, handoff and any procedure. Verify each parent before writing. The desktop API can open an existing section in a race. After a successful check, confirm the returned hierarchy and inspect existing pages before continuing. Never claim exclusive creation.
 
 ```json
 {"action":"create","notebookId":"B","sectionId":"S","title":"Photography practice","recordKey":"photo-session-01","text":"Evening flower photos were blurry.\nTry a tripod next time."}
@@ -90,7 +90,7 @@ Check the process exit code, JSON `ok`, and the actual returned fields. Page wri
 | Result | What to do |
 | --- | --- |
 | Script blocked or COM unavailable | Skip this method. Use an approved independent route or a labeled draft. |
-| Missing or ambiguous name, notebook mismatch, section name collision | Recheck permitted titles and parents. Ask the user to choose. |
+| Missing or ambiguous name, notebook mismatch, section name collision | Recheck permitted titles, IDs and parents. Reuse a verified match and resume the plan. Ask only if the target remains ambiguous or the approved path must change. |
 | `TITLE_ALREADY_EXISTS` | Read the existing page and reconcile. |
 | `STALE_REVISION` | Reread the page and recompute the change. |
 | `RECORD_KEY_CONFLICT` or `MULTIPLE_RECORDS` | Inspect the conflicting records. Do not make up a new key to force the write. |
