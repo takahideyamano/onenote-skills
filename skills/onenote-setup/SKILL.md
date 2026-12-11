@@ -1,13 +1,15 @@
 ---
 name: onenote-setup
-description: Set up OneNote as memory across chats, automatically organize the required sections and pages in a chosen notebook, enable automatic saving or recall by topic, repair missing context in a fresh chat, or change how an assistant uses OneNote. For an ordinary note or lookup, use onenote-knowledge-capture.
+description: "Enable or repair automatic OneNote use across chats, including when notes are only used on explicit request, ordinary tasks ignore context, or confirmed decisions go unsaved. Set up a notebook, choose automatic or manual use, and verify the active client settings. For day-to-day work with a configured notebook use onenote-knowledge-capture."
 ---
 
 # Set up OneNote for future chats
 
 Make the first run a short guided conversation. Use the user's language for questions, drafts, instructions and results. Preserve real notebook and page names. Give one short status line and ask just the next unresolved question. Use the host's clickable choices when available, with the consequence in each label. Otherwise offer numbered choices. Recommend one option. Never treat a recommendation or silence as consent.
 
-For a preview, explain the proposed setup without connecting or changing anything. For a repair, start from the last verified step. If notes are accessible only when explicitly requested, check the active personal instructions and route before creating anything. A one-off save or lookup needs no setup.
+For a preview, explain the plan without connecting or changing anything. For an activation or repair request, first identify the **effective personal rule**, enabled mode, approved topics, notebook access and guide. An installation or update alone does not activate the rule. Start at the first missing step. Never make the user recreate a notebook or reinstall a working skill to fix a rule. A one-off save or lookup needs no setup.
+
+If the user says “I have to ask every time”, compare their active instructions and guide against the [activation checks](references/continuity.md). Test the actual route without writing. If an explicit page lookup succeeds, check scoped topic discovery and both automatic triggers. A working connection does not establish that the client applies the rule.
 
 ## 1. Find a working connection
 
@@ -28,11 +30,11 @@ Once a notebook is selected, do not ask for a section name, display a section pi
 
 Use the requested mode or the verified current choice. If undecided, show the proposed paths alongside one question about how to use the notebook. Explain which missing items the selection will create. Use the choice as approval only when those effects are clear.
 
-1. **Auto** (recommended for a private notebook) — Consult relevant notes when useful and save confirmed, lasting changes without another prompt.
-2. **Ask before saving** — Consult relevant notes automatically. Show a change before saving it unless the user already requested that exact save.
+1. **Auto** (recommended for a private notebook) — Check relevant context before personal and project work. Save confirmed, lasting changes at the end without another prompt.
+2. **Ask before saving** — Make the same automatic context check. Show the proposed change and wait for approval unless the user explicitly requested that exact save.
 3. **Manual** — Access only on request. Set up the guide alone unless the user also requests topic storage.
 
-For automatic modes propose a concrete scope, such as this client, selected topics, confirmed decisions, progress and agreed next steps. Include preferences, documents or reusable procedures only when selected. State exclusions. Never silently include other accounts, clients or projects. On a shared notebook default to asking before saving and specify the permitted topics and audience.
+For a new private setup, offer this client’s personal and project work as one scope, including new topics. Explain that this includes ordinary drafting, planning, analysis and implementation, plus preferences, corrections, decisions and reasons, verified progress and agreed next steps. Give the user a narrower option. Use a stable description of the approved scope without requiring a growing list of project names. Do not infer broad consent from a mode selection unless the scope was shown with it. Preserve existing restrictions during repair. If the current scope actually excludes the user's new task, explain that boundary and offer to change it with consent. Never silently expand to another project, account or client. For shared notebooks, specify the permitted audience and topics and default to asking before saving.
 
 ## 3. Prepare the workspace
 
@@ -54,31 +56,31 @@ For guide-only Manual mode, prepare just Documents and the guide. If the user re
 
 ### Apply and verify
 
-Check that the guide describes section-scoped topic discovery and updating. Include any necessary correction in the plan, preserving unrelated user choices. Show a short summary of the notebook, audience, route, mode, scope and paths marked “reuse”, “create” or “update”. When the user has authorized this plan, proceed immediately. Otherwise obtain **one** approval for all notebook changes. Allow customization without requiring it. Do not pause for each section or page. If nothing is missing or changed, verify without rewriting.
+Check that the guide and the personal rule agree on the scope and both task checks below. A matching mode name or destination alone is insufficient. Preserve unrelated choices. Show one short summary of the notebook, audience, route, mode, scope and paths marked “reuse”, “create” or “update”. If the user already authorized the plan, proceed. Otherwise obtain **one** approval for all notebook changes. Do not pause for each section or page. If nothing changed, verify without rewriting.
 
 Recheck names just before creation. Create each missing section under the selected notebook, verify the returned parent and section ID, then list its page titles. An empty Memories section is valid. Check search or listing without adding sample content. Verify page creation and editing separately when actual work requires them.
 
-Write **00 Operating Guide** in Documents. Record the date, setup version 2.0.0, audience, mode per client, approved topics and types of information, exclusions, verified section paths, and any review schedule (off initially). Use actual links or safe paths. Describe how to find and update a topic as follows.
+Write **00 Operating Guide** in Documents. Record the date, setup version 2.1.0, audience, mode per client, approved scope and information types, exclusions, verified section paths, and any review schedule (off initially). Use actual links or safe paths. Use the user's language. Include only the chosen mode and its permitted actions. In Manual mode, require explicit requests for all notebook use. For either automatic mode, ensure the guide and personal rule agree on the following behavior.
 
-- **Recall** — Use the current topic and its specific names to search within Memories or list its page titles. Open only matching candidates. Check the most recent applicable decision or correction and cite the page. Consult a relevant document in Documents when authorized and useful. Never scan the entire notebook or infer an answer from an unrelated page.
-- **Save** — Look for that topic first. Add only what changed to the matching page. Create a page only for a first approved fact after establishing there is no match. Choose a stable, descriptive title such as “Garden irrigation” or “Writing preferences”. Keep related decisions, reasons, progress and next actions together. Separate unrelated topics. Do not create a page for each chat, date or update.
-- **Uncertainty** — If names are ambiguous, clarify the topic. If discovery is incomplete, pause creation. Never treat a failed lookup as an empty section. Keep the full artifact in Documents and link it from a relevant memory only when useful and permitted.
+- **Before work in either automatic mode** — For each substantive in-scope task, check OneNote before planning, drafting, advising or implementing, even on the first request in a chat. Use the task subject and relevant preference or project terms to search the approved Memories and Documents or filter their title lists. Do not require a mention of OneNote, a request for prior context or a prediction that notes exist. Read only relevant matches. Apply supported constraints and corrections. Mention the page briefly outside the deliverable when it shapes the result. Skip small talk, unrelated tasks and self-contained requests with no personal or project context. Respect “use only this chat” and other exclusions.
+- **At task end** — Independently check what changed, including when the initial lookup found nothing. In Auto, save newly confirmed, durable information in scope without waiting for a save request. In Ask before saving, show the proposed change and obtain permission. In Manual, act only on an explicit request. A read-only task never authorizes a write. Skip proposals, guesses, secrets, transcripts and transient details. Keep full artifacts in Documents only when authorized.
+- **Use the right topic** — Recheck the relevant section before saving. Update only the changed facts. Create a page only for a first approved fact after confirming no matching page exists. Use a stable title such as “Garden irrigation” or “Writing preferences”. Keep related decisions, reasons, progress and next steps together. If the match is ambiguous, clarify it. A failed or partial lookup is not an empty result. Never create a duplicate or invent prior context.
 
 Reread before writing. Preserve unrelated content, attachments and handwriting. For append-only changes use a stable key and name any fact being superseded. Verify each item's parent, text and uniqueness by reading it back. If a result is uncertain, inspect before retrying. Report verified, unsaved and uncertain items separately. Resume with missing items only. Never delete, move or change sharing during setup.
 
 ## 4. Make the choice work in a new chat
 
-**Always address personal instructions for Auto and Ask before saving.** Wait for verified targets before enabling them. If changing destinations, keep automatic use paused until the new rule is effective and disclose any previous rule still active. A guide saved inside OneNote cannot tell a fresh assistant to open OneNote. If existing effective instructions already match, verify and reuse them. Otherwise follow [personal instructions and testing](references/continuity.md). Show the exact scoped text and personal destination. Ask for a separate decision using the available choices.
+**Always address personal instructions for Auto and Ask before saving.** An installed skill cannot schedule itself to run on each request. Install a standalone rule in the active client's personal instructions with separate consent. The rule must execute the checks even when the host does not select a skill. Follow [personal instructions and testing](references/continuity.md). Check scope, access and behavior before reusing a rule. Repair an incomplete rule even if the guide already looks correct. Verify the destinations, show the exact resolved rule and destination, then ask for just the missing decision.
 
 - **Add it for me** — Apply the shown change in this client, when supported.
 - **I'll add it** — Provide the ready-to-paste text and the exact settings location.
 - **Skip for now** — Leave the guide available on request. Automatic use remains pending.
 
-Respect an earlier explicit choice. Do not edit a shared project file. Verify the active setting after the edit. Manual mode needs no standing rule unless requested. When downgrading or pausing, check for an existing automatic rule, offer to narrow or remove only its managed section, and disclose any rule still active. A restrictive new choice takes effect immediately for this conversation.
+Respect an earlier explicit choice. If a rule remains inactive or an old instruction still applies, explain the effect and next step. Do not edit a shared project file. Verify the active setting after the edit. Manual mode needs no standing rule unless requested. When downgrading or pausing, check for an existing automatic rule, offer to narrow or remove only its managed section, and disclose any rule still active. A restrictive new choice takes effect immediately for this conversation.
 
-## 5. Test recall by topic in a fresh chat
+## 5. Test an ordinary task in a fresh chat
 
-For an automatic mode, use a real, approved topic with a known fact. If Memories is empty, defer recall until the first authorized record exists. Never fill it just to finish setup. Test in a fresh chat on the intended client. Use a neutral task request without the product name, a page name, a link, a skill invocation, or the expected answer. Require evidence of a fresh read of the right page and a matching fact. A correct guess, an explicit lookup, or a read in this chat is insufficient. Test automatic saving separately only if selected and authorized. See the [test procedure](references/continuity.md). If a new chat cannot be started here, provide exactly one test prompt and label it pending. Explain how to recognize a successful read. Do not ask them to copy private notes into this chat. Never create additional chats or send content to another service without permission.
+Use a natural task such as drafting a project invitation. Give no cue to remember, resume, look up notes or use a particular app. Verify that the assistant actually read a relevant page and applied a fact only found there. An explicit lookup, a correct guess and a same-chat read cannot establish automatic use. Test automatic saving separately with an authorized real decision. When the sections are empty, leave recall pending until a record exists. Never create sample content to finish setup. Follow the [test procedure](references/continuity.md). If testing is unavailable, provide one localized prompt and keep the untested behavior pending. Never start a new chat or send information to another service without permission.
 
 ## 6. Offer an optional review and finish
 

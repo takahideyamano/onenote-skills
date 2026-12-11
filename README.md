@@ -1,21 +1,25 @@
 # OneNote Skills
 
-[日本語ガイド](README.ja.md) · **[Get all 12 skills](https://github.com/takahideyamano/onenote-skills/releases/download/v2.0.0/OneNote-Skills.zip)** · [Setup only](https://github.com/takahideyamano/onenote-skills/releases/download/v2.0.0/OneNote-Setup.zip) · [v2.0.0](https://github.com/takahideyamano/onenote-skills/releases/tag/v2.0.0)
+[日本語ガイド](README.ja.md) · **[Get all 12 skills](https://github.com/takahideyamano/onenote-skills/releases/download/v2.1.0/OneNote-Skills.zip)** · [Setup only](https://github.com/takahideyamano/onenote-skills/releases/download/v2.1.0/OneNote-Setup.zip) · [v2.1.0](https://github.com/takahideyamano/onenote-skills/releases/tag/v2.1.0)
 
 Pick up a project in a new chat, keep a reading journal or trace a decision back to its source. Use OneNote with Codex, Claude or Microsoft 365 Copilot Cowork. For a single note or lookup, start with [knowledge capture](skills/onenote-knowledge-capture/SKILL.md). No setup is required for one-off work.
 
 ## Start here
 
-1. [Install the skills](#installation). Open a new chat. In Codex, try **`$onenote-setup`**. In Claude Code, use **`/onenote-setup`**.
-2. Choose a notebook, check who can see it and select a mode below. Tell the assistant which topics to include or exclude. Setup automatically selects and names the sections you need.
-3. If approval is needed, review the notebook changes in one step. For automatic recall, check the proposed [personal instructions](skills/onenote-setup/references/continuity.md) and where they’ll go. You can approve that edit separately, paste the text yourself or skip it and ask for notes manually.
+1. [Install the skills](#installation). In a new chat, run **`$onenote-setup`** in Codex or **`/onenote-setup`** in Claude Code. In Claude or Copilot Cowork, ask to set up OneNote.
+2. Choose a notebook, check who can see it and select a mode. Agree on which personal or project work to include and what to exclude. Setup selects the sections and shows any notebook changes for review.
+3. For either automatic mode, review the [personal instructions](skills/onenote-setup/references/continuity.md) and their location in this app. Approve that edit separately, paste the text yourself or skip it and ask for notes manually.
+
+**After an update or if notes appear only on request**
+
+Installing or updating the skills leaves personal instructions unchanged. Run `$onenote-setup` again in Codex or ask for setup in your app. Have setup check both the rule your app actually loads and **00 Operating Guide**. If either is outdated, review and approve the exact replacement. If an explicit lookup fails too, check access first.
 
 **How future chats use OneNote**
 
 | Mode | When to read | When to save |
 | --- | --- | --- |
-| **Auto** | When relevant notes would help | When you confirm a lasting change within the scope you approved |
-| **Ask before saving** | When relevant notes would help | After you approve the change or request that exact save |
+| **Auto** (recommended for a private notebook) | Before personal or project work in scope | At the end of the task, when there’s a confirmed decision or other lasting change in scope |
+| **Ask before saving** | Same as Auto | After you approve the proposed change or request that exact save |
 | **Manual** | On request | On request |
 
 **Where your notes go**
@@ -27,17 +31,17 @@ Pick up a project in a new chat, keep a reading journal or trace a decision back
 
 With your permission, both automatic modes set up **Memories**. A topic page appears only when there’s a confirmed detail to save. Manual setup creates just **Documents → 00 Operating Guide**.
 
-To continue, describe the topic in your own words. The assistant searches or lists pages within the scope you approved, then reads the matching page. It saves updates to that same page according to your mode.
+With automatic use enabled in this app, just describe the task. You don’t need to mention OneNote or say “remember” or “continue.” Before starting, the assistant checks the guide, reads matching pages in **Memories** and consults relevant **Documents** in the notebook you chose, respecting who can see it. At the end, it checks for new decisions or other lasting changes whether or not it used an earlier note. Your mode determines whether it updates the topic page.
 
 **Test a new chat**
 
-For either automatic mode, choose a harmless detail recorded only on an approved topic page. In a fresh chat in the same app, ask about the topic. Don’t mention OneNote, include a page title or link, or give away the answer.
+Choose a distinctive preference recorded only on an approved page, such as the closing line you use on exhibition invitations. In a fresh chat in the same app, give an ordinary request without naming OneNote, a skill, the page or the preference.
 
-> What’s my next step for the photo exhibition, and why? Show me the source. Make no changes.
+> Draft a short invitation to my photo exhibition.
 
-Check the new chat’s activity to confirm that the assistant read the right page. Compare the answer with the detail you chose. Automatic recall needs access and personal instructions in each app.
-
-To test **Auto** saving separately, agree on a harmless test and state a new decision on that topic without asking for a save. Reopen the page and check that the change appears exactly once.
+- **Recall** — Check the chat activity to confirm the assistant read the right page. Look for the closing line in the draft. Without evidence of both, automatic recall is unverified. Check access and personal instructions separately in each app.
+- **Saving** — Agree on a separate test. In a new chat, state a harmless new decision on the topic without asking to save it. In Auto, reopen the topic page and check that the decision appears once. In Ask before saving, decline the proposed save and check that the page is unchanged.
+- **Limits** — Try an unrelated request such as “Convert 12 inches to centimeters.” Check the activity for any OneNote reads or writes. Expect none, even for the invitation request in Manual mode.
 
 ## Skills
 
@@ -62,7 +66,7 @@ Choose a skill to see how it works and what it can save to OneNote.
 
 ## Installation
 
-Download [OneNote-Skills.zip](https://github.com/takahideyamano/onenote-skills/releases/download/v2.0.0/OneNote-Skills.zip), extract it, and open `OneNote-Skills.html`. Pick the skills you want. The ZIP includes complete folders for local use, individual Claude ZIPs, and self-contained Markdown files for single-file imports.
+Download [OneNote-Skills.zip](https://github.com/takahideyamano/onenote-skills/releases/download/v2.1.0/OneNote-Skills.zip), extract it, and open `OneNote-Skills.html`. Pick the skills you want. The ZIP includes complete folders for local use, individual Claude ZIPs, and self-contained Markdown files for single-file imports.
 
 | Client | How to install | Try it |
 | --- | --- | --- |
@@ -71,9 +75,9 @@ Download [OneNote-Skills.zip](https://github.com/takahideyamano/onenote-skills/r
 | [Claude](https://support.claude.com/en/articles/12512198-how-to-create-custom-skills) | In Customize → Skills, upload one ZIP from `Claude/` without extracting that inner ZIP. | Choose `Claude/onenote-setup.zip` for setup. |
 | [Microsoft 365 Copilot Cowork](https://learn.microsoft.com/en-us/copilot/cowork/cowork-customize) | If custom skill uploads are available, use Plugins → Add → Upload for each `Cowork/<skill-name>/SKILL.md`. | Choose `Cowork/onenote-setup/SKILL.md` for setup. |
 
-In Windows Explorer, `%USERPROFILE%` opens your home folder. For Codex, the installed path should end in `.agents\skills\onenote-setup\SKILL.md`. When installing from source, use complete folders under `skills/`. The [release](https://github.com/takahideyamano/onenote-skills/releases/tag/v2.0.0) includes the ready-to-upload files.
+In Windows Explorer, `%USERPROFILE%` opens your home folder. For Codex, the installed path should end in `.agents\skills\onenote-setup\SKILL.md`. When installing from source, use complete folders under `skills/`. The [release](https://github.com/takahideyamano/onenote-skills/releases/tag/v2.1.0) includes the ready-to-upload files.
 
-For setup alone, get the [setup kit](https://github.com/takahideyamano/onenote-skills/releases/download/v2.0.0/OneNote-Setup.zip) and open `OneNote-Start.html` after extraction. You can also get the [Claude ZIP](https://github.com/takahideyamano/onenote-skills/releases/download/v2.0.0/Claude-upload.zip) or [Cowork file](https://github.com/takahideyamano/onenote-skills/releases/download/v2.0.0/SKILL.md) directly.
+For setup alone, get the [setup kit](https://github.com/takahideyamano/onenote-skills/releases/download/v2.1.0/OneNote-Setup.zip) and open `OneNote-Start.html` after extraction. You can also get the [Claude ZIP](https://github.com/takahideyamano/onenote-skills/releases/download/v2.1.0/Claude-upload.zip) or [Cowork file](https://github.com/takahideyamano/onenote-skills/releases/download/v2.1.0/SKILL.md) directly.
 
 ## Connections and privacy
 
